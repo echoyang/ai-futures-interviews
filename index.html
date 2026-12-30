@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://zhuzi-interviews-search-62.linenalto.chatgpt.site; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>未来访谈录 · 竹子的 AI 书房</title>
 <style>
 :root{--paper:#fbfaf6;--panel:#fffefa;--ink:#13284a;--sub:#536580;--muted:#63748a;--line:#dce1e6;--blue:#224ee1;--tint:#edf2ff;--pale:#bdceff;--dark:#173dbb;--shine:#eda734;--wash:#fff1bb;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",Georgia,serif}
@@ -67,6 +67,43 @@ dialog{margin:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:
 #people button{font-size:clamp(12px,3.35vw,14px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .download-actions{display:inline-flex;gap:19px;align-items:center;flex-wrap:wrap}.download-actions a{white-space:nowrap;text-decoration:underline;text-underline-offset:4px}@media(max-width:760px){.download-actions{display:flex;margin-top:6px}}
+html{scroll-padding-top:15px}
+#scope{margin:10px 0 -10px;color:var(--blue);font-size:13px;font-weight:600}
+#clearScope{padding:5px 8px;margin-left:7px;color:var(--sub);font-size:12px}
+.search{margin-top:20px}#examples button{font-size:13px}
+#answer{width:min(850px,100%);margin:0 auto 36px;padding-top:8px}
+.answerline,.hithead,.links,.byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px 15px}
+.answerline{justify-content:space-between;flex-wrap:nowrap;align-items:center}
+.answerline button{font-size:13px;white-space:nowrap;flex-shrink:0}
+.answerline h2{font-size:clamp(20px,3vw,27px);overflow-wrap:anywhere;line-height:1.5;font-family:var(--serif)}
+.sourcesline,.where,.fine,.accuracy,.notice p{font-size:13px;color:var(--sub);line-height:1.75}
+.sourcesline{margin:5px 0 16px}.fine{margin:15px 0}
+.hit,.notice{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:24px 28px 17px;margin:14px 0;overflow-wrap:anywhere}
+.hithead b{font-size:21px;font-weight:700;color:var(--blue)}
+.hithead span{font-size:14px;color:var(--sub)}
+.where{margin:2px 0 18px}.syn{margin:0 0 14px;font-size:16px;line-height:1.85}
+.byline{font-size:12px;color:var(--sub);justify-content:space-between;margin-bottom:5px}
+.byline span:first-child{color:var(--blue);font-weight:650;letter-spacing:.07em}
+.original{background:var(--tint);border-radius:4px 14px 14px 4px;border-left:3px solid var(--blue);padding:16px 20px}
+blockquote{margin:0;font:21px/1.52 Georgia,serif;color:var(--ink);letter-spacing:.003em}
+.hit mark{color:var(--blue);background:transparent;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--pale)}
+.accuracy,.caution{margin-top:11px}
+.caution{font-size:14px;color:var(--ink);font-weight:600}
+.links{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:14px;font-weight:560;align-items:center;gap:4px 22px}
+.links>*{padding-block:6px}.links button{color:var(--sub);font-size:13px}
+.links button:last-child{margin-left:auto;color:var(--blue)}.notice{padding:20px}
+.privacy{font-size:12px;color:var(--sub);padding-top:11px}.notice p{margin-top:6px}
+#askdoc{margin:8px 0 15px}
+@media(max-width:760px){
+ .art{top:14px;width:27%}.intro{font-size:13px}.hero{padding-bottom:22px}.search input{font-size:16px}
+ #examples{gap:6px 10px}#examples button{font-size:12px}.hit{padding:17px 16px 13px;border-radius:15px}
+ .where,.accuracy,.fine,.sourcesline{font-size:12px}.hithead{gap:4px 10px}.hithead b{font-size:18px}
+ .original{padding:13px 14px}.links{gap:2px 13px;font-size:13px}.links button{font-size:12px}
+ blockquote{font-size:18px}.syn{font-size:15px}.answerline{gap:10px}.answerline h2{font-size:19px}
+ .privacy{font-size:11px}.answerline button{font-size:12px}.where{margin-bottom:13px}
+}
+@media(max-width:360px){.art{width:22%}.search input{font-size:14px}#examples{gap:6px 9px}.hero h1{font-size:37px}}
+
 </style></head>
 <body>
 <header><div class="wrap">
@@ -78,8 +115,9 @@ dialog{margin:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:
 <div class="over">AI &amp; THE FUTURE <span> / </span> VOL. 01</div>
 <h1>未来<span>访谈录</span></h1>
 <p class="intro" id="intro"></p>
-<div class="search" role="search"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10.4" cy="10.4" r="7.1"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input type="search" id="q" aria-label="搜索访谈" placeholder="搜人名、话题或英文原词" autocomplete="off" maxlength="190"><button class="primary" id="find">搜索</button></div>
-<div class="minor" id="examples"><span>试试</span><button>李开复 律师</button><button>李飞飞 空间智能</button><button>黄仁勋 孩子</button></div>
+<div id="scope" hidden><span id="scopeLabel"></span><button id="clearScope">取消限定 ×</button></div><div class="search" role="search"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10.4" cy="10.4" r="7.1"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input type="search" id="q" aria-label="直接向访谈库提问" placeholder="想问谁，关于什么？" autocomplete="off" maxlength="180"><button class="primary" id="find">提问</button></div>
+<div class="minor" id="examples"><span>试问</span><button data-ask="黄仁勋觉得孩子用 AI 会变懒吗？">黄仁勋谈孩子</button><button data-ask="盖茨说白领两年后就没工作了吗？">白领还剩两年？</button><button data-ask="卡帕西为什么提到学韩语？">卡帕西学韩语</button></div>
+<p class="privacy">无需安装或登录。提问会发送至检索服务，请勿输入私人信息。</p>
 </div>
 <svg class="art" viewBox="0 0 414 284" aria-hidden="true" fill="none">
 <defs>
@@ -110,6 +148,7 @@ dialog{margin:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:
 <circle cx="68" cy="211" r="6" fill="var(--blue)"/><circle cx="322" cy="39" r="4" fill="var(--blue)"/>
 </svg>
 </section>
+<section id="answer" hidden aria-live="polite"></section>
 <section aria-label="按人物筛选" id="people"></section>
 <main id="main" aria-live="polite"></main>
 <footer class="foot"><span>竹子的 AI 书房　·　2026 年末选编</span><button data-help>来源与使用说明 ↗</button></footer>
@@ -212,7 +251,7 @@ function recolor(){
 }
 recolor();
 $('theme').onclick=()=>{theme=({paper:'berry',berry:'night',night:'paper'})[theme];recolor()};
-$('intro').textContent=ready.length?`${Object.keys(db.people).length} 位嘉宾 · ${ready.length} 场访谈与演讲 · ${n.toLocaleString('en')} 段原文。`:`${Object.keys(db.people).length} 位嘉宾 · ${db.docs.length} 场访谈与演讲 · ${db.guides.length} 条中文导读。`;
+$('intro').textContent='16 位嘉宾 · 62 场访谈与演讲，用中文查原话。';
 function people(){
  $('people').innerHTML=[['all',{name:'全部'}],...Object.entries(db.people)].map(([id,p])=>`<button title="${safe(p.name)}" data-p="${id}" class="${id===person?'on':''}" aria-pressed="${id===person}">${safe(({v:"达里奥",r:"卡帕西",n:"萨尔·可汗",u:"大卫·奥特"})[id]||p.name)}</button>`).join('')
 }
@@ -246,7 +285,7 @@ function matchesRoute(d,q,keys){
 }
 function render(){
  people();
- const q=$('q').value.trim(),ans=eng.query(q,{person}),{docs,hits,ids}=ans;
+ const q='',ans=eng.query(q,{person}),{docs,hits,ids}=ans;
  terms=ans.terms;routeIds=ids;
  let personOnly=ids.length>0&&!terms.length&&Object.values(db.people).some(p=>[p.name,p.en,...p.aliases].some(n=>n.replace(/[·\s]/g,'').toLowerCase()===q.replace(/[·\s]/g,'').toLowerCase()));
  const search=q.length>0&&!personOnly;
@@ -261,10 +300,10 @@ function render(){
  let out=`<div class="hrow"><h2>${headline}<small>${count}</small></h2><div class="switch"><button data-tab="shelf" class="${tab==='shelf'?'on':''}">${ready.length?'访谈原文':'场次索引'}</button><button data-tab="guide" class="${tab==='guide'?'on':''}">中文导读</button></div></div>`;
  if(mode==='guide'){
   out+='<div class="tip">导读是中文概括。点击问题查看回答和对应场次，正式引用请核对原节目。</div>';
-  out+=gs.map(g=>`<details><summary><span class="person">${db.people[g.k].name}　</span>${safe(g.q)}</summary><p>${safe(g.a)}</p><p class="small">${safe(g.warn)}</p><div class="meta">${g.ref.map(id=>doc(id)?`<button class="action" data-open="${id}" data-j="${g.para&&!doc(id).imported?g.para-1:0}">${safe(doc(id).show)} ${g.para&&!doc(id).imported?safe(g.at):''} ↗</button>`:ext(db.extras[id].url,'补充来源')).join('　')}</div></details>`).join('');
+  out+=gs.map(g=>`<details><summary><span class="person">${db.people[g.k].name}　</span>${safe(g.q)}</summary><p>${safe(g.a)}</p><p class="small">${safe(g.warn)}</p><div class="meta">${g.ref.some(id=>doc(id))?`<button class="action" data-askguide="${db.guides.indexOf(g)}">问这道题 ↗</button>`:""}${g.ref.map(id=>doc(id)?`<button class="action" data-open="${id}" data-j="${g.para&&!doc(id).imported?g.para-1:0}">${safe(doc(id).show)} ${g.para&&!doc(id).imported?safe(g.at):''} ↗</button>`:ext(db.extras[id].url,'补充来源')).join('　')}</div></details>`).join('');
   if(!gs.length)out+='<div class="empty">导读没有涉及这个问题。<button class="action" data-tab="shelf">查访谈</button></div>'
  }else{
-  if(ready.length<db.docs.length)out+=`<div class="tip">${ready.length?'还有 '+(db.docs.length-ready.length)+' 场仅有目录。':'在线查话题、读导读、跳转原节目。'} <span class="download-actions"><a class="action" href="https://github.com/echoyang/ai-futures-interviews/releases/download/v3.0.0/ai-futures-interviews-v3.zip">下载 Skill ↓</a><button data-help>如何查全文？</button></span></div>`;
+  if(ready.length<db.docs.length)out+=`<div class="tip">${ready.length?'还有 '+(db.docs.length-ready.length)+' 场仅有目录。':'输入问题就能查原话。想在电脑上离线查全文？'} <span class="download-actions"><a class="action" href="https://github.com/echoyang/ai-futures-interviews/releases/download/v3.0.0/ai-futures-interviews-v3.zip">下载 Skill ↓</a><button data-help>如何查全文？</button></span></div>`;
   if(search&&hits.length){
     out+=`<div class="meta">检索词　${safe(terms.join(' · '))}</div>`+hits.slice(0,shown).map(({d,j,r,hit})=>{
       const cut=Math.max(0,r[2].toLowerCase().indexOf(hit[0])-120),s=r[2].slice(cut,cut+440);
@@ -290,12 +329,8 @@ function render(){
  $('main').innerHTML=out
 }
 function reset(){person='all';tab='shelf';shown=12;$('q').value='';render()}
-function seek(){shown=12;tab='shelf';render()}
-$('q').oninput=seek;
+
 $('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('find').click()};
-$('find').onclick=()=>{seek();$('main').scrollIntoView({block:'start'})};
-$('home').onclick=reset;
-$('examples').onclick=e=>{if(e.target.tagName==='BUTTON'){person='all';$('q').value=e.target.textContent;seek()}};
 const dialog=$('reader');
 function show(){
  if(!dialog.open)dialog.showModal();
@@ -306,14 +341,14 @@ function help(){
  $('controls').innerHTML='<button data-close>← 返回</button><b>使用指南</b><span></span>';
  $('inside').innerHTML=`<div class="over">READER’S GUIDE</div><h2>从一个问题，回到一场对话。</h2>
  <p>这一辑选了 ${Object.keys(db.people).length} 位嘉宾在 2023 至 2026 年的 ${db.docs.length} 场访谈、演讲与论坛，另有一篇文章和一则报道作为补充。标题为中文导读题，原题可在每场详情中核对。节目文字稿可能经过编辑，第三方转写也可能出现识别错误。李飞飞的 a16z 对谈未分角色，达里奥和丹妮拉同台时请核对全名。</p>
- <h3>如何提问</h3><p>用「孙正义 泡沫」或 bubble 搜索。在线版按已索引的中英文话题匹配。载入本地文稿后，还可以用任意英文原词搜索正文。在安装了 Skill 的 Codex 里，可以直接问「李开复觉得未来的律师还需要亲自做哪些事？给我原段和上下文。」</p>
- <h3>这台设备的进度</h3><p>当前页面有 ${ready.length} 场本地文稿，${n} 段。${n?'点击结果读前后文，进入后还可在场内搜索和复制出处。':'目录中的时码按关键词定位，未必是嘉宾本人在回答。'}</p>
- <h3>如何载入长访谈</h3><p><a href="https://github.com/echoyang/ai-futures-interviews/releases/download/v3.0.0/ai-futures-interviews-v3.zip">下载访谈 Skill 压缩包 ↓</a>　<a href="https://github.com/echoyang/ai-futures-interviews" target="_blank" rel="noopener noreferrer">安装说明 ↗</a></p><p>电脑解压完整分享包，用 Python 3 在解压目录运行下方命令。也可以让 Codex 帮你按说明建库。仅在来源允许时使用。需联网读取公开文字稿，无需账号，已保存的文稿会保留。</p>
+ <h3>直接用中文问</h3><p>试试「卡帕西为什么提到学韩语？」。可选嘉宾，也可点开一场访谈，限定在该场中提问。追问时请写明新话题，页面只沿用选中的嘉宾或场次。</p>
+<h3>原话和导读怎么分</h3><p>从 62 场现有文字稿中，按人物、中文关键词、英文原词和近义表达查找。每场显示一处相关短摘。英文取自访谈转写，中文导读来自编辑整理，仅部分问题有导读。来源链接可用于核对上下文，具体定位取决于浏览器和来源版本。</p>
+<p>点首页示例先看精选短摘。提交自己的问题或点击继续检索时，本次问题和筛选范围会发给检索服务。应用不保存提问记录，不调用第三方大模型。请勿输入私密信息。全文检索不可用时，仍可查精选短摘、导读和原节目线索。</p><h3>如何载入长访谈</h3><p><a href="https://github.com/echoyang/ai-futures-interviews/releases/download/v3.0.0/ai-futures-interviews-v3.zip">下载访谈 Skill 压缩包 ↓</a>　<a href="https://github.com/echoyang/ai-futures-interviews" target="_blank" rel="noopener noreferrer">安装说明 ↗</a></p><p>电脑解压完整分享包，用 Python 3 在解压目录运行下方命令。也可以让 Codex 帮你按说明建库。仅在来源允许时使用。需联网读取公开文字稿，无需账号，已保存的文稿会保留。</p>
  <pre>python3 scripts/prepare.py --fetch --open</pre>
  <p>分享包可尝试载入 ${db.docs.filter(d=>d.fetch).length} 场。另两场为辛顿 Graham 讲座（h1）与赫拉利对谈奥普拉（y1），可让支持视频字幕导出的 Codex 补入，或自行导入有权使用的字幕。文件格式支持 TXT、VTT、SRT 或带 segments 的 JSON。</p>
  <pre>python3 scripts/prepare.py --import-file h1 h1.txt --open</pre>
  <h3>如何看待原文</h3><p>收录的是来源提供的文字范围，部分为自动转写。未按音视频逐字审校。多人同台时，嘉宾名表示所在场次，发言人以段旁标注为准。没有角色的片段、数字和时间点请回听。不同剪辑可能有偏移。</p>
- <p>页面在本地检索，点击外链才访问相应来源。访谈版权归原权利人，请勿转发含全文的个人阅读器。</p>`;
+ <p>离线版可在本地检索。访谈版权归原权利人，请勿转发含全文的个人阅读器。</p>`;
  show()
 }
 function openDoc(d,j=0){
@@ -325,7 +360,7 @@ function openDoc(d,j=0){
    content+=`<div class="tip">${safe(d.note)} ${!d.chapter&&d.rows.some(x=>x[0]!==null)?'时码定位到段首或该次发言的起点。':''}</div>`;
    content+=d.rows.map(([t,s,x],idx)=>`<section class="line" id="p${idx}"><div class="meta"><span>${safe(s||'未分角色')}　${String(idx+1).padStart(3,'0')}　${t===null?'':ext(eng.link(d,t),(d.chapter?'章首 ':'')+eng.stamp(t))}</span><button class="copy" data-copy="${idx}">复制出处</button></div><p class="en" lang="en">${highlight(x,terms)}</p></section>`).join('')
  }else{
-   content+=`<div class="tip">${safe(d.note)} 本场还没有载入原文。<button data-help>建库说明 →</button></div><p>${safe(d.covers)}</p><h3>去原节目核对</h3><p class="small">按关键词定位，段号参照选编版。不同剪辑可能存在时差。</p><div class="meta">${Object.entries(db.routes).filter(([tag,m])=>m[d.id]).slice(0,14).map(([tag,m])=>ext(eng.link(d,m[d.id][1]),tag.split(' ')[0]+' '+(eng.stamp(m[d.id][1])||'第 '+m[d.id][0]+' 段'))).join('　')}</div><h3>中文导读</h3>`;
+   content+=`<div class="tip">${safe(d.note)} 可限定在这场访谈中查找原文。</div><p>${safe(d.covers)}</p><button class="primary" id="askdoc" data-askone="${d.id}">在这场里提问</button><h3>去原节目核对</h3><p class="small">按关键词定位，段号参照选编版。不同剪辑可能存在时差。</p><div class="meta">${Object.entries(db.routes).filter(([tag,m])=>m[d.id]).slice(0,14).map(([tag,m])=>ext(eng.link(d,m[d.id][1]),tag.split(' ')[0]+' '+(eng.stamp(m[d.id][1])||'第 '+m[d.id][0]+' 段'))).join('　')}</div><h3>中文导读</h3>`;
    content+=related.map(g=>`<details><summary>${safe(g.q)}</summary><p>${safe(g.a)}</p><p class="small">${g.para?safe(g.at)+' · ':''}${safe(g.warn)}</p></details>`).join('')||'<p>请直接看原节目。</p>'
  }
  $('inside').innerHTML=content;
@@ -363,7 +398,7 @@ async function copy(b){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;
- if(a.p){person=a.p;shown=12;render()}
+ if(a.p)return;
  else if(a.tab){tab=a.tab;shown=12;render()}
  else if(a.open)openDoc(doc(a.open),Number(a.j||0));
  else if(a.copy!==undefined)copy(b);
@@ -373,5 +408,168 @@ document.addEventListener('click',e=>{
  else if(b.id==='guide'||a.help!==undefined)help()
 });
 dialog.onclick=e=>{if(e.target===dialog && !dialog.contains(document.elementFromPoint(e.clientX,e.clientY)?.parentElement)&& (e.clientX<dialog.getBoundingClientRect().left||e.clientX>dialog.getBoundingClientRect().right||e.clientY<dialog.getBoundingClientRect().top||e.clientY>dialog.getBoundingClientRect().bottom))dialog.close()};
+
+const highlights=[{"id":"e1","n":150,"t":2809,"s":"","role":"","excerpt":"…20 cars can be working for you.","g":0},{"id":"e2","n":512,"t":null,"s":"Elon Musk","role":"e","excerpt":"…we’re not going to have a phone in the traditional sense.","g":5},{"id":"e3","n":22,"t":null,"s":"Elon Musk","role":"e","excerpt":"My prediction is that work will be optional.","g":6},{"id":"e3","n":35,"t":null,"s":"Jensen Huang","role":"j","excerpt":"The goal of a radiologist is to diagnose a disease.","g":78},{"id":"e4","n":39,"t":625,"s":"Elon Musk","role":"e","excerpt":"…there must be a clock, a synchronizing clock…","g":7},{"id":"g1","n":62,"t":1051,"s":"Bill Gates","role":"g","excerpt":"And let’s say I’m wrong by a factor of 2. And so say it’s 4 years for white collar and 6 years for blue collar.","g":8},{"id":"s1","n":29,"t":624,"s":"Masayoshi Son","role":"s","excerpt":"…20% of the global GDP would be substituted by superintelligence plus the physical AI with a robotics embodiment.","g":12},{"id":"s1","n":1,"t":0,"s":"Masayoshi Son","role":"s","excerpt":"…now is the best time to invest.","g":15},{"id":"l1","n":88,"t":1280,"s":"Kai-Fu Lee","role":"l","excerpt":"…I’m responsible, not AI.","g":19},{"id":"l1","n":81,"t":1199,"s":"Kai-Fu Lee","role":"l","excerpt":"…if the lawyer learns how to manage AI to deliver the defense for a client,…","g":-1,"tags":["律师","法律","法务","辩护","律所","官司"],"a":"李开复认为，律师需要学会指挥 AI 为当事人准备辩护。他预计更多智能体参与后，法律服务成本可能下降。"},{"id":"a1","n":190,"t":3119,"s":"Sam Altman","role":"a","excerpt":"…universal basic compute than universal basic income.","g":23},{"id":"a2","n":106,"t":1211,"s":"Sam Altman","role":"a","excerpt":"My kid is never gonna grow up being smarter than ai.","g":24},{"id":"a3","n":161,"t":2749,"s":"Sam Altman","role":"a","excerpt":"…will never be smarter than AI.","g":25},{"id":"h1","n":98,"t":2277,"s":"","role":"","excerpt":"…how's the government going to get taxed if all the work's being done by AI agents?","g":29},{"id":"h2","n":77,"t":null,"s":"Geoffrey Hinton","role":"h","excerpt":"…someone who has a very cute tiger cub as a pet.","g":31},{"id":"h2","n":93,"t":null,"s":"Geoffrey Hinton","role":"h","excerpt":"…we should try and make these AIs be our mothers.","g":32},{"id":"h3","n":70,"t":null,"s":"Geoffrey Hinton","role":"h","excerpt":"It's going to cause the rich to get richer because we're going to get big increases in productivity.","g":30},{"id":"d1","n":108,"t":null,"s":"D. Hassabis","role":"d","excerpt":"…maybe something like 10 times the impact of the industrial revolution, but maybe 10 times faster…","g":35},{"id":"d1","n":105,"t":null,"s":"L. Rottenberg","role":"","excerpt":"…life spans to 150 with interstellar travel…","g":-1,"tags":["150岁","一百五十岁","150"],"a":"这里的 150 岁是主持人举的例子，不能算作哈萨比斯给出的寿命预测。"},{"id":"d2","n":14,"t":654,"s":"","role":"","excerpt":"I love games. They're often microcosms of a lot of real-world scenarios.","g":39},{"id":"d2","n":6,"t":281,"s":"","role":"","excerpt":"…my chess training is the way that I think about business and organizing","g":-1,"tags":["下棋","象棋","国际象棋","经营","组织"],"a":"这段谈到下棋的训练如何影响思考商业和组织问题的方式。"},{"id":"y1","n":329,"t":1510,"s":"","role":"","excerpt":"which problem do we need to solve.","g":41},{"id":"y1","n":333,"t":1540,"s":"","role":"","excerpt":"How do I become the richest person in the world?","g":42},{"id":"y2","n":7,"t":null,"s":"","role":"","excerpt":"AI is a knife that can decide by itself whether to cut salad or to commit murder.","g":43},{"id":"y3","n":11,"t":199,"s":"","role":"","excerpt":"…the human financial system controls the lives of cows and chickens.","g":44},{"id":"y3","n":139,"t":3430,"s":"","role":"","excerpt":"If they're really gods, they will not be our slaves…","g":45},{"id":"y4","n":21,"t":null,"s":"","role":"","excerpt":"…history is like therapy for entire civilizations or for the whole of humankind.","g":-1,"tags":["历史","心理治疗","文明","认识自己"],"a":"这一段把梳理历史比作整个文明面对自己的经历。"},{"id":"k1","n":68,"t":1351,"s":"Vinod Khosla","role":"k","excerpt":"A five-year-old by the time they're 25 will not need that.","g":48},{"id":"k1","n":25,"t":452,"s":"Vinod Khosla","role":"k","excerpt":"…this is possible by 2030.","g":51},{"id":"k2","n":58,"t":1123,"s":"Vinod Khosla","role":"k","excerpt":"…wood carving, uh, artists would finally have a way to make a livelihood.","g":-1,"tags":["木雕","养活自己","手艺","创业","艺术家"],"a":"科斯拉谈到木雕与烘焙等手艺。他设想，AI 分担其他工作后，手艺人更容易凭专长谋生。"},{"id":"m1","n":463,"t":7869,"s":"Emad Mostaque","role":"m","excerpt":"…at least one hour a day building, creating stuff to understand the level.","g":63},{"id":"m1","n":465,"t":7897,"s":"Emad Mostaque","role":"m","excerpt":"Be excellent to each other.","g":64},{"id":"m2","n":74,"t":4475,"s":"","role":"","excerpt":"I think we're approaching longevity escape velocity if we execute correctly by 2035, certainly by 2045,…","g":60},{"id":"m3","n":7,"t":89,"s":"Emad Mostaque","role":"m","excerpt":"So your cognitive value goes negative. So your economic life expectancy ends effectively in 2 years.","g":57},{"id":"j1","n":13,"t":336,"s":"Jensen Huang","role":"j","excerpt":"My direct staff is 60 people.","g":72},{"id":"j1","n":366,"t":8079,"s":"Jensen Huang","role":"j","excerpt":"…What is it about a dishwasher that allows that dishwasher to sit in the middle of superhumans?","g":-1,"tags":["洗碗","洗碗工","刷盘子"],"a":"黄仁勋用洗碗工的经历，谈自己在一群专业能力很强的人中能做什么。"},{"id":"j2","n":10,"t":0,"s":"Jensen Huang","role":"j","excerpt":"…they’re willing to make the investments. Why are they willing to make the investments for me and not someone else?","g":73},{"id":"j3","n":11,"t":105,"s":"Jensen Huang","role":"j","excerpt":"…the processing pipeline of inference is extremely complicated.","g":74},{"id":"j4","n":30,"t":137,"s":"Jensen Huang","role":"j","excerpt":"…safety which We have to take very seriously.","g":75},{"id":"j5","n":23,"t":null,"s":"Jensen Huang","role":"j","excerpt":"At the bottom is energy.","g":76},{"id":"j5","n":54,"t":null,"s":"Jensen Huang","role":"j","excerpt":"As a result of that, the nurses could spend more time visiting patients.","g":77},{"id":"j6","n":15,"t":null,"s":"Jensen Huang","role":"j","excerpt":"…it has to understand the context, it has to plan its work,…","g":79},{"id":"j6","n":19,"t":null,"s":"Jensen Huang","role":"j","excerpt":"Do we find ourselves busier or less busy?","g":80},{"id":"j7","n":4,"t":70,"s":"Jensen Huang","role":"j","excerpt":"Today, it’s dollars per million tokens.","g":81},{"id":"j8","n":392,"t":null,"s":"Jensen Huang","role":"j","excerpt":"…instead of building a 3D graphics chip for every 3D graphics application, we decided to build a 3D graphics chip for one application.","g":82},{"id":"j9","n":12,"t":null,"s":"Jensen Huang","role":"j","excerpt":"We now have three scaling laws.","g":83},{"id":"j10","n":41,"t":null,"s":"Jensen Huang","role":"j","excerpt":"We should do the same with digital factories.","g":84},{"id":"j11","n":46,"t":1107,"s":"Jensen Huang","role":"j","excerpt":"If the child wants to learn more, AI will help them learn more.","g":70},{"id":"j11","n":84,"t":1870,"s":"Jensen Huang","role":"j","excerpt":"…someone who understands how the machine works.","g":71},{"id":"j12","n":40,"t":509,"s":"Jensen Huang","role":"j","excerpt":"…you’ve got to build the data centers, you’ve got construction, you’ve got power cooling, you’ve got pipefitters.","g":85},{"id":"f2","n":29,"t":514,"s":"Fei-Fei Li","role":"f","excerpt":"…my dad came with an innate sense of curiosity.","g":86},{"id":"f3","n":23,"t":265,"s":"Fei-Fei Li","role":"f","excerpt":"…ImageNet project that collected the first ever internet-scale large dataset for the field of artificial intelligence,…","g":87},{"id":"f4","n":43,"t":null,"s":"Fei-Fei Li","role":"f","excerpt":"…spatial intelligence, to understand the 3D world, to generate the 3D world, to reason about the 3D world,…","g":88},{"id":"f6","n":27,"t":512,"s":"Fei-Fei Li","role":"f","excerpt":"…robotics is very much a system integration problem…","g":89},{"id":"f9","n":1,"t":0,"s":"","role":"","excerpt":"We do a lot of simulation in our head.","g":-1,"tags":["模拟","仿真","思维","想象","机器人"],"a":"这场多人对谈从人脑中的模拟，谈到机器人怎样理解空间。原文未分角色。"},{"id":"v1","n":56,"t":756,"s":"Dario Amodei","role":"v","excerpt":"…things are extremely fast, but not instant, where they take time because of economic diffusion,…","g":90},{"id":"v2","n":53,"t":1284,"s":"Dario Amodei","role":"v","excerpt":"…mechanistic interpretability, which is an attempt to understand what’s going on inside AI models.","g":91},{"id":"v2","n":160,"t":3676,"s":"Dario Amodei","role":"v","excerpt":"…a chess playing bot, Deep Blue would be ASL-1.","g":-1,"tags":["下棋","国际象棋","象棋"],"a":"达里奥在这里用下棋程序举例。"},{"id":"v3","n":219,"t":null,"s":"Dario Amodei","role":"v","excerpt":"…if we just barrel forth on the technology as fast as possible,…","g":92},{"id":"v4","n":94,"t":1892,"s":"Dario Amodei","role":"v","excerpt":"They can increase efficiency by basically having AI do what humans used to do.","g":93},{"id":"v5","n":124,"t":null,"s":"Dario Amodei","role":"v","excerpt":"We have advocated for regulation in this space for the last 3 years or so.","g":94},{"id":"v6","n":76,"t":1393,"s":"Dario Amodei","role":"v","excerpt":"You can kind of predict the basic scaling laws…","g":95},{"id":"r1","n":8,"t":62,"s":"Andrej Karpathy","role":"r","excerpt":"They don’t have continual learning.","g":96},{"id":"r1","n":334,"t":7105,"s":"Andrej Karpathy","role":"r","excerpt":"…I was recently learning Korean, so language learning.","g":-1,"tags":["韩语","韩文","学韩","韩国语","一对一导师"],"a":"他用自己学韩语的经历比较了网上自学、小班课和一对一辅导。接下来他解释了好导师如何帮助学生把精力用在学习本身。"},{"id":"r3","n":47,"t":null,"s":"Andrej Karpathy","role":"r","excerpt":"…the autonomy slider. So for example, in Cursor, you can just do tab completion.","g":97},{"id":"r4","n":69,"t":1190,"s":"Andrej Karpathy","role":"r","excerpt":"…you experiment on the smaller models, you try to make it as autonomous as possible, remove researchers from the loop.","g":98},{"id":"r5","n":137,"t":1864,"s":"Andrej Karpathy","role":"r","excerpt":"…if they have the perfect tutor for all the subjects?","g":99},{"id":"r6","n":45,"t":957,"s":"Andrej Karpathy","role":"r","excerpt":"…agentic engineering is about preserving the quality bar of what existed before in professional software.","g":100},{"id":"n1","n":80,"t":1319,"s":"Sal Khan","role":"n","excerpt":"Teachers will know not just the final outcome but will know the process.","g":101},{"id":"n1","n":14,"t":76,"s":"Sal Khan","role":"n","excerpt":"It was with tutoring Nadia,…","g":-1,"tags":["表妹","娜迪娅","娜迪亚","纳迪娅","Nadia"],"a":"可汗回忆了给娜迪娅做辅导的经历。"},{"id":"n3","n":10,"t":null,"s":"Sal Khan","role":"n","excerpt":"What do you think is the next step for solving the problem?”","g":102},{"id":"n8","n":17,"t":null,"s":"Sal Khan","role":"n","excerpt":"…lesson plans and grading papers and filling out this form or that form or writing progress reports, that’s a win.","g":103},{"id":"n10","n":21,"t":null,"s":"Sal Khan","role":"n","excerpt":"…sub $10,000 for the degree, maybe sub $5,000 for the whole degree, not just one year of tuition.","g":104},{"id":"n11","n":28,"t":null,"s":"Sal Khan","role":"n","excerpt":"We just launched Writing Coach, where the teacher creates an assignment with the AI and the AI works on it with the student.","g":105},{"id":"u2","n":61,"t":null,"s":"David Autor","role":"u","excerpt":"…a registered nurse could do more care tasks, or someone who’s a junior law associate could do more legal work,…","g":106},{"id":"u4","n":46,"t":null,"s":"David Autor","role":"u","excerpt":"…don't think of your job as one type of task.","g":107},{"id":"u5","n":52,"t":1021,"s":"David Autor","role":"u","excerpt":"…electrification, you know, didn't just, you know, replace steam engines in factories.","g":108},{"id":"u5","n":74,"t":1469,"s":"David Autor","role":"u","excerpt":"…minimum wages we've seen in the United States over the last 40 years…","g":-1,"tags":["最低工资"],"a":"奥特回顾了美国过去数十年最低工资的变化。"},{"id":"u8","n":134,"t":null,"s":"David Autor","role":"u","excerpt":"I wouldn’t teach it if I didn’t think a lot could be learned from it.","g":109},{"id":"u9","n":70,"t":null,"s":"David Autor","role":"u","excerpt":"…nurse practitioners: Medical professionals, highly educated, but do a lot of tasks that used to be done only by medical doctors…","g":110}];
+const until=Date.parse('2027-02-01T00:00:00+08:00');
+const compactQuery=s=>s.toLowerCase().normalize('NFKC').replace(/[\s·．。？!！?，、,.？“”\-]/g,'');
+function shortlist(input,p,source){
+ const q=compactQuery(input),a=eng.query(input);
+ const ids=a.ids.length?a.ids:p==='all'?[]:[p],keys=a.terms;
+ const allowed=db.docs.filter(d=>(!source||d.id===source)&&(!ids.length||(d.guests||[d.person]).some(k=>ids.includes(k))));
+ const opts={ids,scope:allowed.length,local:true,items:[],routes:[],status:'none'};
+ if(ids.length===1&&[db.people[ids[0]].name,db.people[ids[0]].en,...db.people[ids[0]].aliases].some(x=>compactQuery(x)===q))return {...opts,status:'name'};
+ if(!ids.length&&/巴菲特|段永平|乔布斯|马云|丹妮拉|雷军|张一鸣|扎克伯格|吴恩达|杨立昆|库克|daniela/.test(q))return {...opts,status:'unknown'};
+ const cand=[];
+ for(const x of highlights){
+  const d=doc(x.id);
+  if(!allowed.includes(d)||ids.length&&x.role&&!ids.includes(x.role))continue;
+  const g=x.g>=0?db.guides[x.g]:null;
+  const tags=[...(x.tags||[]),...(g?.tags||[])];
+  if(x.id==='j11'&&x.n===46)tags.push('变懒','小孩','动脑','家长','偷懒');
+  if(x.id==='n3')tags.push('数学题','不抄','帮孩子','作业');
+  if(x.id==='v3')tags.push('应届','新人','入门','初级','毕业生');
+  if(x.id==='v2'&&x.n===160)tags.push('棋类');
+  if(x.id==='m1'&&x.n===463)tags.push('协作','实践');
+  if(x.id==='e1')tags.push('租车','20辆','二十辆');
+  const terms=keys.filter(k=>k.length>2&&!['the','and','what','for','with','are','will','you','like','would'].includes(k)&&x.excerpt.toLowerCase().includes(k));
+  const important=tags.map(compactQuery).filter(z=>z.length>1&&q.includes(z)&&!['ai','2026','一个','时间','未来','每个','可能','什么'].includes(z));
+  const title=!!g&&compactQuery(g.q)===q;
+  const score=title?1000:Math.max(0,...important.map(t=>t.length))*6+important.length*3+terms.length*4;
+  if(!score)continue;
+  const t=eng.stamp(x.t),at=t?(d.chapter?'章首 ':'')+t:'';
+  let media=eng.link(d,x.t),original=d.url;
+  if(x.id==='e1'||x.id==='h1')original=media;
+  else if(!original.includes('#')&&!original.includes('podcasts.apple.com'))original+='#:~:text='+encodeURIComponent(x.excerpt.replace(/^…|…$/g,'').trim().split(/\s+/).slice(0,7).join(' ')).replaceAll('-','%2D');
+  const presenter=x.id==='d1'&&x.n===105;
+  const name=presenter?'主持人提问':x.role?db.people[x.role].name:who(d)+'所在场次';
+  const note=presenter?'这里的数字由主持人提出，不能当作嘉宾的原话。':!x.role?'文字稿未区分说话人，归属请核对原节目。':['k1','k2'].includes(d.id)?'角色按说话人编号推定，请回听。':d.chapter?'时间指向这一章的开头。':'';
+  cand.push({score,id:x.id,name,role:x.role,para:x.n,kind:x.id==='e1'?'视频字幕':d.kind,time:at,show:d.show,date:d.date,speaker:x.s||'未分角色',excerpt:x.excerpt,matched:terms,guide:g?{a:g.a,warn:g.warn}:x.a?{a:x.a}:null,media,original,note});
+ }
+ cand.sort((a,b)=>b.score-a.score);
+ const added=new Set();
+ function add(c){if(!c||added.has(c.id)||opts.items.length>=5)return;opts.items.push(c);added.add(c.id)}
+ for(const id of ids)add(cand.find(x=>(x.role===id||!x.role&&doc(x.id).person===id)&&x.score>=4));
+ for(const c of cand)if(c.score>=Math.max(7,cand[0].score*.35))add(c);
+ if(opts.items.length)opts.status='results';
+ const routes=[];
+ for(const d of allowed){
+  if(added.has(d.id))continue;
+  const key=d.guests&&ids.length===1?d.id+'@'+ids[0]:d.id;
+  for(const [tags,locations]of Object.entries(db.routes)){
+    const t=locations[key];if(!t)continue;
+    const phrase=tags.split(' ').filter(v=>input.includes(v)).sort((a,b)=>b.length-a.length)[0];
+    if(!phrase&&!t[2].some(w=>keys.includes(w)&&w.length>3))continue;
+    routes.push({d,term:phrase||tags.split(' ')[0],t,rank:phrase?.length||0});
+  }
+ }
+ for(const a of routes.sort((x,y)=>y.rank-x.rank)){
+   if(added.has(a.d.id))continue;added.add(a.d.id);opts.routes.push(a);if(opts.routes.length===4)break;
+ }
+ return opts;
+}
+function linksOf(r){
+ if(!r?.routes?.length)return '';
+ return '<div class="notice"><b>在原节目里继续查</b><p>以下位置提过相关词，发言人和上下文请核对来源。</p>'+r.routes.map(({d,t,term})=>`<p>${ext(eng.link(d,t[1]),who(d)+' · '+d.show+' · '+(t[1]===null?'第 '+t[0]+' 段':(d.chapter?'章首 ':'')+eng.stamp(t[1])))}　${safe(term)} · ${safe(t[2].join(' / '))}</p>`).join('')+'</div>'
+}
+
+const ASK_ENDPOINT="https://zhuzi-interviews-search-62.linenalto.chatgpt.site/api/ask";
+let call=0,focusSource='',pending=null,recent=[];
+const modeless=false;
+const labelOf=id=>id?db.people[id]?.name||'':'';
+function clearAnswer(){
+  call++;pending?.abort();pending=null;recent=[];$('answer').innerHTML='';$('answer').hidden=true;
+  $('find').textContent='提问';$('find').disabled=false;
+}
+function scopeLabel(){
+ $('scope').hidden=person==='all'&&!focusSource;
+ $('scopeLabel').textContent=focusSource?'只查这场 · '+doc(focusSource).show:'只问 '+labelOf(person);
+ $('q').placeholder=focusSource?'想查这场访谈里的哪句话？':person==='all'?'想问谁，关于什么？':'想问'+labelOf(person)+'什么？';
+}
+function pick(p='all',id=''){
+ clearAnswer();person=p;focusSource=id;tab='shelf';$('q').value='';shown=12;scopeLabel();render();$('q').focus({preventScroll:true});
+ document.querySelector('.hero').scrollIntoView({block:'start'});
+}
+function up(){const y=$('answer').getBoundingClientRect().top;if(y>innerHeight*.48||y<0)window.scrollBy(0,y-12)}
+function explain(t,more=''){
+ return `<div class="notice"><b>${safe(t)}</b><p>${safe(more)}</p></div>`;
+}
+function result(x,n){
+ const d=doc(x.id), guide=x.guide;
+ const stamp=[x.date,x.show,x.time,'第 '+x.para+' 段'].filter(Boolean).map(safe).join('　·　');
+ const text=highlight(x.excerpt,x.matched.filter(s=>/^[a-z0-9'-]+$/i.test(s)));
+ const english=`<div class="original"><div class="byline"><span>英文原文节选</span><span>${safe(x.kind)}</span></div><blockquote lang="en">${text}</blockquote></div>`;
+ const cn=guide?`<div class="syn"><div class="byline"><span>中文导读</span></div><p>${safe(guide.a)}</p></div>`:'';
+ if(![x.media,x.original].every(url=>typeof url==='string'&&url.startsWith('https://')))return '';
+ const linkText=x.original.includes('youtube.com/')?'看原视频':x.original.includes('podcasts.apple.com')?'听原节目':'查原文';
+ const extra=x.media!==x.original.split('#:~:')[0]&&x.original!==x.media?ext(x.media,x.media.includes('&t=')?'从这里播放':'原节目'):'';
+ return `<article class="hit"><div class="hithead"><b>${safe(x.name)}</b><span>${safe(x.speaker)}</span></div>
+ <div class="where">${stamp}</div>
+ ${cn}${english}
+ ${x.note?`<div class="caution">${safe(x.note)}</div>`:''}
+ ${guide?.warn&&guide.warn!==x.note?`<p class="accuracy">${safe(guide.warn)}</p>`:''}
+ <div class="links">${ext(x.original,linkText)}${extra}<button data-cite="${n}">复制出处</button><button data-follow="${d.id}">在这场里追问</button></div></article>`
+}
+function answerHTML(r,q){
+ const whoAsked=r.ids?.map(labelOf).join('、')||'所有嘉宾';
+ const head=`<div class="answerline"><h2>${safe(q)}</h2><button class="action" id="backQ">换个问题</button></div>`;
+ if(r.status==='name')return head+explain('想问'+whoAsked+'什么？','可以再加一个话题，比如教育、就业或算力。');
+ if(r.status==='unknown')return head+explain('暂未收录这位嘉宾的个人访谈。','请从下方选一位嘉宾再问。');
+ if(!r.items.length)return head+explain(r.local?'精选短摘中未找到匹配内容。':'当前范围没有找到对应原文。','可以试试人名加关键词，或换成英文原词。没有匹配到不代表对方从未说过。');
+ const missing=r.missing?.length?'　未找到 '+r.missing.map(labelOf).join('、')+' 的相应原段。':'';
+ return head+`<div class="sourcesline">${r.local?'精选短摘 · ':'原文检索 · '}${r.scope} 场　·　选出 ${r.items.length} 条相关原文${safe(missing)}</div>`+r.items.map(result).join('')+'<p class="fine">按关键词检索，每场最多显示一处原文。转写可能有误，引用前请核对原节目。</p>';
+}
+async function ask(localOnly=false){
+ const q=$('q').value.trim();clearAnswer();
+ if(!q){$('q').focus();return}
+ const id=call,ac=pending=new AbortController();
+ $('answer').hidden=false;$('answer').innerHTML='<div class="notice" role="status">正在核对发言人和原文…</div>';
+ $('find').disabled=true;$('find').textContent='查找中';
+ const timer=setTimeout(()=>ac.abort(),7000);
+ const short=shortlist(q,person,focusSource);
+ const limited=Date.now()>=until;
+ const useShort=limited||short.status==='name'||short.status==='unknown'||localOnly===true&&short.items.length>0;
+ try{
+   let r;
+   if(useShort)r=short;
+   else{
+    const res=await fetch(ASK_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({q,person,source:focusSource}),signal:ac.signal,referrerPolicy:'no-referrer',credentials:'omit'});
+    if(!res.ok)throw new Error(res.status===429?'busy':'disconnected');
+    r=await res.json();
+   }
+   if(id!==call)return;
+   recent=r.items;
+   $('answer').innerHTML=answerHTML(r,q)+(r.local?linksOf(r):'')+(r.local&&!limited&&r.items.length?'<button class="primary" data-expand>再查其他相关原段</button>':'');
+ }catch(e){
+   if(id!==call)return;
+   recent=short.items;
+   $('answer').innerHTML='<div class="tip">'+(e.message==='busy'?'当前提问较多。':'暂时连不上全文检索。')+'先查精选原话和节目线索。<button class="action" data-expand>重新查询</button></div>'+answerHTML(short,q)+linksOf(short);
+ }finally{
+   clearTimeout(timer);
+   if(id===call){$('find').disabled=false;$('find').textContent='提问';pending=null;$('q').blur();up()}
+ }
+}
+$('clearScope').onclick=()=>{let q=$('q').value;pick();$('q').value=q};
+$('answer').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-expand')){ask(false);return}
+ if(b.id==='backQ'){clearAnswer();$('q').focus();$('q').select()}
+ if(b.dataset.follow){const d=doc(b.dataset.follow);pick('all',d.id)}
+ if(b.dataset.cite!==undefined){
+   const x=recent[+b.dataset.cite];if(!x)return;
+   const ref=[x.name,x.speaker,x.show,x.date,x.time,'第 '+x.para+' 段',x.original].filter(Boolean).join(' · ');
+   try{await navigator.clipboard.writeText(ref);b.textContent='已复制'}catch{window.prompt('复制出处',ref)}
+ }
+};
+$('q').oninput=()=>{clearAnswer()};
+$('find').onclick=()=>ask(false);
+$('examples').onclick=e=>{let b=e.target.closest('button');if(b){person='all';focusSource='';scopeLabel();$('q').value=b.dataset.ask||b.textContent;tab='shelf';render();ask(true)}};
+$('home').onclick=()=>{pick();window.scrollTo(0,0)};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-askone')){dialog.close();pick('all',b.dataset.askone)}
+ if(b.hasAttribute('data-p')){pick(b.dataset.p)}
+ if(b.hasAttribute('data-askguide')){let g=db.guides[+b.dataset.askguide]; if(g){if(dialog.open)dialog.close();pick(g.k);$('q').value=g.q;ask()}}
+},true);
+
 render()
 </script></body></html>
