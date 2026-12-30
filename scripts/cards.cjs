@@ -18,16 +18,16 @@ function futuresIndex(db){
   const idx=db.rows.map(r=>{let title=norm(r.q),tags=r.tags.map(norm),eng=norm(r.quote);return {r,title,tags,eng,head:[title,...tags].join(' '),body:norm(r.a)}});
   function search(input='',opt={}){
     let q=norm(input).slice(0,450), asked=[];const orig=q,first={};
-    for(const [token,id] of names)if(q.includes(token)){first[id]=Math.min(first[id]??Infinity,orig.indexOf(token));asked.push(id);q=q.replaceAll(token,' ')}
+    for(const [token,id] of names)if(q.includes(token)&&!(token==='autor'&&q.includes('autoresearch')&&!q.includes('davidautor'))){first[id]=Math.min(first[id]??Infinity,orig.indexOf(token));asked.push(id);q=q.replaceAll(token,' ')}
     asked=uniq(asked).sort((a,b)=>first[a]-first[b]);
-    if(/乔布斯|库克|巴菲特|芒格|黄仁勋|贝索斯|纳瓦尔|雷军|马云|扎克伯格|杨立昆|吴恩达|达里奥|阿莫迪|李彦宏|周鸿祎|张一鸣|段永平|王兴|乔布思/.test(q)&&!asked.length)return {asked,missing:[],notes:[],results:[]};
+    if(/乔布斯|库克|巴菲特|芒格|贝索斯|纳瓦尔|雷军|马云|扎克伯格|杨立昆|吴恩达|李彦宏|周鸿祎|张一鸣|段永平|王兴|乔布思/.test(q)&&!asked.length)return {asked,missing:[],notes:[],results:[]};
     const only=opt.person?ids(opt.person):asked;
     if(opt.person&&asked.length&&!asked.some(k=>only.includes(k)))return {asked,missing:asked,notes:[],results:[]};
     const notes=db.guards.filter(([s])=>ids(s).some(w=>q.includes(norm(w))));
     const editorial=new Set(notes.flatMap(n=>ids(n[2])));
     const kw=grams(q);
     const byId=db.rows.some(r=>norm(r.id)===q.trim());
-    const generic=q.replace(/(2026年底|2027年|2026年|2027|2026|未来|预测|人工智能|ai|他们|这些|请问|请|帮我|你|我们|他的|都|两位|这|说过|说了|谈过|回答|采访|访谈|聊聊|谈论|谈谈|谈|公开|原文|原话|资料|内容|哪些|谁|的是|什么|有|怎么看|怎么说|想法|观点|大佬|十位|十人|全部|所有|看法|列出|总结|汇总|关于|对比|对|的|和|与|如何|不同|比较|比较下|看待|各自|分别|一下|呢|吗|一览|怎么|说|看|了|讲|关于|查|[ ]+)/g,'')==='';
+    const generic=q.replace(/(2026年底|2027年|2026年|2027|2026|未来|预测|人工智能|ai|他们|这些|请问|请|帮我|你|我们|他的|都|两位|这|说过|说了|谈过|回答|采访|访谈|聊聊|谈论|谈谈|谈|公开|原文|原话|资料|内容|哪些|谁|的是|什么|有|怎么看|怎么说|想法|观点|大佬|十六位|十六人|十一位|十一人|十位|十人|全部|所有|看法|列出|总结|汇总|关于|对比|对|的|和|与|如何|不同|比较|比较下|看待|各自|分别|一下|呢|吗|一览|怎么|说|看|了|讲|关于|查|[ ]+)/g,'')==='';
     const matches=vocabulary.map(v=>({...v,match:v.words.filter(w=>q.includes(w)).sort((a,b)=>b.length-a.length)[0]})).filter(v=>v.match);
     const detailed=matches.some(v=>!v.topic);
     let rank=[];
@@ -42,7 +42,8 @@ function futuresIndex(db){
         if(ix>=0)score+=weight*(v.topic?28-ix*2:41-ix*4);
         else if(v.topic&&r.topics.includes(v.topic))weak+=weight*7;
       }
-      let word=tags.filter(w=>w.length>=2&&q.includes(w)&&!short.has(w)).sort((a,b)=>b.length-a.length);
+      let word=tags.filter(w=>w.length>=2&&q.includes(w)&&(!short.has(w)||'jfvrnu'.includes(r.person)&&only.includes(r.person))).sort((a,b)=>b.length-a.length);
+      if(only.includes(r.person)&&'jfvrnu'.includes(r.person)&&(q.includes('工作')||q.includes('就业'))&&r.topics.includes('工作'))score+=11;
       if(word.length)score+=Math.min(48,word[0].length*5+Math.min(10,word.length*3));
       if(title&&q.includes(title))score+=100;
       if(q.trim().length>=4&&(title.includes(q.trim())||eng.includes(q.trim())))score+=36;
@@ -90,7 +91,7 @@ if(typeof require!=='undefined'&&require.main===module){
     else if(v==='--limit'){limit=Number(args[++i]);if(!Number.isInteger(limit)||limit<1||limit>100)fail('条数需要在 1 到 100 之间')}
     else if(v==='--source'){opt.source=args[++i];if(!Object.hasOwn(db.sources,opt.source))fail('没有该来源，请用 --sources 查看来源编号')}
     else if(v==='--topic'){opt.topic=args[++i];if(!db.rows.some(r=>r.topics.includes(opt.topic)))fail('请在世界、工作、收入、教育、健康、安全、行动中选择')}
-    else if(v==='--help'){console.log('node scripts/search.cjs "问题或编号" [--json] [--limit 8 | --all] [--topic 工作] [--source g1] [--ranked] [--sources]');process.exit(0)}
+    else if(v==='--help'){console.log('node scripts/cards.cjs "问题或编号" [--json] [--limit 8 | --all] [--topic 工作] [--source g1] [--ranked] [--sources]');process.exit(0)}
     else if(v.startsWith('--'))fail('选项错误，可用 --help 查看用法');
     else words.push(v)
   }
@@ -98,7 +99,7 @@ if(typeof require!=='undefined'&&require.main===module){
   if(!input&&!list&&!opt.source&&!opt.topic)fail('请输入问题或人名，亦可用 --sources 查来源。');
   const hit=engine.search(input,opt);
   if(list){
-    const sources=Object.entries(db.sources).filter(([id,s])=>(!opt.source||id===opt.source)&&(!input||hit.asked.includes(s.person)||s.title.toLowerCase().includes(input.toLowerCase())||id===input)).map(([id,s])=>({id,speaker:db.people[s.person].name,...s}));
+    const sources=Object.entries(db.sources).filter(([id,s])=>(!opt.source||id===opt.source)&&(!input||(s.guests||[s.person]).some(person=>hit.asked.includes(person))||s.title.toLowerCase().includes(input.toLowerCase())||id===input)).map(([id,s])=>({id,speaker:db.people[s.person].name,...s}));
     console.log(json?JSON.stringify(sources,null,2):sources.map(s=>[s.id,s.speaker,s.date,s.title,s.kind,s.covers,s.url,s.media,s.also,s.note].filter(Boolean).join(' · ')).join('\n')||'未找到来源');process.exit(0)
   }
   let results=hit.results.slice(0,limit).map(r=>{const {score,refs,tags,...card}=r;return {...card,speaker:db.people[r.person].name,sources:engine.refs(r)}});

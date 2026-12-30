@@ -55,6 +55,16 @@ dialog{margin:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:
 .intro{text-wrap:balance}
 @media(max-width:760px){.intro{max-width:100%;font-size:13px}#people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px 0}#people button{font-size:clamp(12px,3.35vw,14px);padding:7px 0}#people button:first-child{grid-row:1 / 3;display:flex;align-self:center;justify-content:center;align-items:center;width:85%;border-radius:13px;height:60px}#people{grid-template-columns: .84fr 1fr 1.12fr 1fr 1fr 1.12fr}#people button:nth-child(3){font-size:clamp(11px,3.1vw,14px)}}
 @media(max-width:360px){.intro{font-size:12px}#people button:nth-child(3){font-size:10px}#people button{font-size:11px}}
+#people{gap:5px}#people button{padding-inline:11px}
+@media(max-width:1160px){#people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 2px}#people button:first-child{grid-row:auto;display:block;width:100%;height:auto;border-radius:100px}#people button{padding-inline:0}}
+@media(max-width:620px){#people{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}#people button,#people button:nth-child(3){font-size:13px;padding-block:6px}.minor{gap:6px 11px}}
+@media(max-width:370px){#people button,#people button:nth-child(3){font-size:12px}.minor{gap:5px 8px;font-size:11px}}
+#people{display:grid;grid-template-columns:.9fr repeat(8,minmax(0,1fr));gap:6px 4px}
+#people button{padding-inline:0;min-height:34px}
+#people button:first-child{grid-row:1/3;align-self:center;width:90%;height:40px}
+@media(max-width:900px){#people{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 4px;padding-block:12px}
+#people button:first-child{grid-row:auto;grid-column:1/-1;width:100%;height:32px;min-height:32px;border-radius:10px}
+#people button{font-size:clamp(12px,3.35vw,14px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
@@ -68,7 +78,7 @@ dialog{margin:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:
 <h1>未来<span>访谈录</span></h1>
 <p class="intro" id="intro"></p>
 <div class="search" role="search"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10.4" cy="10.4" r="7.1"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input type="search" id="q" aria-label="搜索访谈" placeholder="搜人名、话题或英文原词" autocomplete="off" maxlength="190"><button class="primary" id="find">搜索</button></div>
-<div class="minor" id="examples"><span>试试</span><button>李开复 律师</button><button>孙正义 泡沫</button><button>哈萨比斯 象棋</button></div>
+<div class="minor" id="examples"><span>试试</span><button>李开复 律师</button><button>李飞飞 空间智能</button><button>黄仁勋 孩子</button></div>
 </div>
 <svg class="art" viewBox="0 0 414 284" aria-hidden="true" fill="none">
 <defs>
@@ -107,11 +117,11 @@ dialog{margin:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:
 <script>
 /*ARCHIVE*/
 const db=/*CATALOG*/;
-const $=id=>document.getElementById(id), eng=archive(db), who=d=>db.people[d.person].name;
+const $=id=>document.getElementById(id), eng=archive(db), who=d=>(d.guests||[d.person]).map(k=>db.people[k].name).join('、');
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(u,title)=>`<a href="${safe(u)}" target="_blank" rel="noopener noreferrer">${safe(title)} ↗</a>`;
 const doc=id=>db.docs.find(d=>d.id===id),edition=byDate(db.docs),num=d=>String(edition.indexOf(d)+1).padStart(2,'0');
-let person='all',tab='shelf',size=0,theme='paper',shown=12,focusD=null,focusJ=0,matches=[],cursor=0,terms=[];
+let routeIds=[],person='all',tab='shelf',size=0,theme='paper',shown=12,focusD=null,focusJ=0,matches=[],cursor=0,terms=[];
 const ready=db.docs.filter(d=>d.rows), n=ready.reduce((s,d)=>s+d.rows.length,0);
 const themeNames={paper:'海蓝',berry:'莓果',night:'夜读'};
 try{theme=localStorage.getItem('interviewTheme')||theme}catch{}
@@ -123,9 +133,9 @@ function recolor(){
 }
 recolor();
 $('theme').onclick=()=>{theme=({paper:'berry',berry:'night',night:'paper'})[theme];recolor()};
-$('intro').textContent=ready.length?`10 位嘉宾 · ${ready.length} 场访谈与演讲 · ${n.toLocaleString('en')} 段原文。`:'10 位嘉宾 · 24 场访谈与演讲 · 70 条中文导读。';
+$('intro').textContent=ready.length?`${Object.keys(db.people).length} 位嘉宾 · ${ready.length} 场访谈与演讲 · ${n.toLocaleString('en')} 段原文。`:`${Object.keys(db.people).length} 位嘉宾 · ${db.docs.length} 场访谈与演讲 · ${db.guides.length} 条中文导读。`;
 function people(){
- $('people').innerHTML=[['all',{name:'全部'}],...Object.entries(db.people)].map(([id,p])=>`<button data-p="${id}" class="${id===person?'on':''}" aria-pressed="${id===person}">${safe(p.name)}</button>`).join('')
+ $('people').innerHTML=[['all',{name:'全部'}],...Object.entries(db.people)].map(([id,p])=>`<button title="${safe(p.name)}" data-p="${id}" class="${id===person?'on':''}" aria-pressed="${id===person}">${safe(({v:"达里奥",r:"卡帕西",n:"萨尔·可汗",u:"大卫·奥特"})[id]||p.name)}</button>`).join('')
 }
 function highlight(text,keys){
  const ok=keys.filter(w=>/^[a-zA-Z0-9'-]+$/.test(w)).slice(0,30);
@@ -147,9 +157,10 @@ function byDate(list){
 }
 function matchesRoute(d,q,keys){
  const found=[];
+ const key=d.guests&&routeIds.length===1?d.id+'@'+routeIds[0]:d.id;
  for(const [tag,idx] of Object.entries(db.routes)){
-  if(!idx[d.id])continue;
-  const [j,t,words]=idx[d.id];
+  if(!idx[key])continue;
+  const [j,t,words]=idx[key];
   if(tag.split(' ').some(w=>q.includes(w))||words.some(w=>keys.includes(w)))found.push({tag:tag.split(' ')[0],j,t,words});
  }
  return found
@@ -157,26 +168,28 @@ function matchesRoute(d,q,keys){
 function render(){
  people();
  const q=$('q').value.trim(),ans=eng.query(q,{person}),{docs,hits,ids}=ans;
- terms=ans.terms;
+ terms=ans.terms;routeIds=ids;
  let personOnly=ids.length>0&&!terms.length&&Object.values(db.people).some(p=>[p.name,p.en,...p.aliases].some(n=>n.replace(/[·\s]/g,'').toLowerCase()===q.replace(/[·\s]/g,'').toLowerCase()));
  const search=q.length>0&&!personOnly;
  const routed=docs.filter(d=>!d.rows&&matchesRoute(d,q,terms).length);
  const list=search?docs.filter(d=>routed.includes(d)||[d.id,d.title,d.heading,d.covers,d.show].some(s=>s.toLowerCase().includes(q.toLowerCase()))):docs;
- const gs=db.guides.filter(g=>docs.some(d=>d.person===g.k)&&(!search||[g.q,g.a,...g.tags].some(v=>v.includes(q))||Object.keys(eng.lex).some(l=>l.split(' ').some(t=>q.includes(t)&&[g.q,...g.tags].join(' ').includes(t)))));
+ const gs=db.guides.filter(g=>(!ids.length||ids.includes(g.k))&&docs.some(d=>g.ref.includes(d.id)||d.person===g.k)&&(!search||[g.q,g.a,...g.tags].some(v=>v.includes(q))||Object.keys(eng.lex).some(l=>l.split(' ').some(t=>q.includes(t)&&[g.q,...g.tags].join(' ').includes(t)))));
+ const guideRank=d=>gs.findIndex(g=>g.ref.includes(d.id));
+ if(search&&routed.length)routed.sort((a,b)=>(guideRank(a)<0?1e5:guideRank(a))-(guideRank(b)<0?1e5:guideRank(b)));
  const mode=tab==='guide'?'guide':search?'hits':'shelf';
  const headline=mode==='guide'?'中文导读':mode==='hits'?(ready.length?'原文搜索':'节目线索'):'访谈目录';
  const count=mode==='guide'?gs.length+' 条':mode==='hits'&&ready.length?hits.length+' 段':list.length+' 场';
  let out=`<div class="hrow"><h2>${headline}<small>${count}</small></h2><div class="switch"><button data-tab="shelf" class="${tab==='shelf'?'on':''}">${ready.length?'访谈原文':'场次索引'}</button><button data-tab="guide" class="${tab==='guide'?'on':''}">中文导读</button></div></div>`;
  if(mode==='guide'){
   out+='<div class="tip">导读是中文概括。点击问题查看回答和对应场次，正式引用请核对原节目。</div>';
-  out+=gs.map(g=>`<details><summary><span class="person">${db.people[g.k].name}　</span>${safe(g.q)}</summary><p>${safe(g.a)}</p><p class="small">${safe(g.warn)}</p><div class="meta">${g.ref.map(id=>doc(id)?`<button class="action" data-open="${id}">${safe(doc(id).show)} ↗</button>`:ext(db.extras[id].url,'补充来源')).join('　')}</div></details>`).join('');
+  out+=gs.map(g=>`<details><summary><span class="person">${db.people[g.k].name}　</span>${safe(g.q)}</summary><p>${safe(g.a)}</p><p class="small">${safe(g.warn)}</p><div class="meta">${g.ref.map(id=>doc(id)?`<button class="action" data-open="${id}" data-j="${g.para&&!doc(id).imported?g.para-1:0}">${safe(doc(id).show)} ${g.para&&!doc(id).imported?safe(g.at):''} ↗</button>`:ext(db.extras[id].url,'补充来源')).join('　')}</div></details>`).join('');
   if(!gs.length)out+='<div class="empty">导读没有涉及这个问题。<button class="action" data-tab="shelf">查访谈</button></div>'
  }else{
-  if(ready.length<db.docs.length)out+=`<div class="tip">${ready.length?'还有 '+(24-ready.length)+' 场仅有目录。':'分享版可直接查话题、读导读、跳转原节目。'} <button data-help>怎样在本机搜索整场原文？ →</button></div>`;
+  if(ready.length<db.docs.length)out+=`<div class="tip">${ready.length?'还有 '+(db.docs.length-ready.length)+' 场仅有目录。':'分享版可直接查话题、读导读、跳转原节目。'} <button data-help>怎样在本机搜索整场原文？ →</button></div>`;
   if(search&&hits.length){
     out+=`<div class="meta">检索词　${safe(terms.join(' · '))}</div>`+hits.slice(0,shown).map(({d,j,r,hit})=>{
       const cut=Math.max(0,r[2].toLowerCase().indexOf(hit[0])-120),s=r[2].slice(cut,cut+440);
-      return `<article class="result"><div class="meta"><span class="person">${who(d)}所在场次</span> · ${safe(d.show)}　${safe(r[1]||'未分角色')}　${eng.stamp(r[0])||'第 '+(j+1)+' 段'}</div>
+      return `<article class="result"><div class="meta"><span class="person">${who(d)}所在场次</span> · ${safe(d.show)}　${safe(r[1]||'未分角色')}　${d.chapter?'章首 ':''}${eng.stamp(r[0])||'第 '+(j+1)+' 段'}</div>
       <p lang="en">${cut?'…':''}${highlight(s,terms)}${cut+s.length<r[2].length?'…':''}</p><div class="meta"><button class="action" data-open="${d.id}" data-j="${j}">读上下文 →</button>　${ext(eng.link(d,r[0]),'查看来源')}　${d.kind}</div></article>`
     }).join('');
     if(hits.length>shown)out+='<button class="primary" id="more">更多结果</button>'
@@ -187,7 +200,10 @@ function render(){
   if(search&&routed.length){
     out+=routed.map(d=>{
       const a=matchesRoute(d,q,terms)[0];
-      return `<article class="result"><h3>${who(d)} · ${safe(d.heading)}</h3><div class="meta">${safe(d.show)}　${safe(a.tag)} · ${safe(a.words.join(' / '))}　${eng.stamp(a.t)||'选编参考段 '+a.j}</div><div class="meta">${ext(eng.link(d,a.t),'查看原节目')}　<button data-open="${d.id}" class="action">本场导读</button>　仅表示提及该词</div></article>`
+      const g=gs.find(g=>g.para&&g.ref.includes(d.id)&&'jfvrnu'.includes(g.k)&&g.tags.some(t=>q.includes(t)));
+      const anchor=g&&/^[0-9]+:[0-9]{2}:[0-9]{2}/.test(g.at)?g.at.split(' ')[0].split(':').reduce((n,s)=>60*n+Number(s),0):a.t;
+      const hint=g?'<p class="small" style="font:inherit;margin:8px 0">'+safe(g.q)+'　'+safe(g.a)+'</p><div class="meta">导读依据　'+safe(g.at)+'</div>':'';
+      return `<article class="result"><h3>${who(d)} · ${safe(d.heading)}</h3>${hint}<div class="meta">${safe(d.show)}　${d.unattributed?'未分角色 · ':''}${g?'中文意译':safe(a.tag)+' · '+safe(a.words.join(' / '))+'　'+(d.chapter?'章首 ':'')+(eng.stamp(a.t)||'选编参考段 '+a.j)}</div><div class="meta">${ext(eng.link(d,anchor),d.media===d.url?'查看来源':'查看原节目')}　<button data-open="${d.id}" class="action">本场导读</button>　${g?safe(g.warn):'仅表示提及该词'}</div></article>`
     }).join('')
   }
   out+='<div class="grid">'+byDate(list.filter(d=>!routed.includes(d))).map(tile).join('')+'</div>';
@@ -210,12 +226,12 @@ function help(){
  focusD=null;
  $('controls').innerHTML='<button data-close>← 返回</button><b>使用指南</b><span></span>';
  $('inside').innerHTML=`<div class="over">READER’S GUIDE</div><h2>从一个问题，回到一场对话。</h2>
- <p>这一辑选了 10 位嘉宾在 2024 至 2026 年的 24 场访谈、演讲与论坛，另有一篇文章和一则报道作为补充。标题为中文导读题，原题可在每场详情中核对。</p>
- <h3>如何提问</h3><p>用「孙正义 泡沫」或 bubble 搜索。网页按词匹配，支持常用中文话题和任意英文原词。在安装了 Skill 的 Codex 里，可以直接问「李开复觉得未来的律师还需要亲自做哪些事？给我原段和上下文。」</p>
+ <p>这一辑选了 ${Object.keys(db.people).length} 位嘉宾在 2023 至 2026 年的 ${db.docs.length} 场访谈、演讲与论坛，另有一篇文章和一则报道作为补充。标题为中文导读题，原题可在每场详情中核对。节目文字稿可能经过编辑，第三方转写也可能出现识别错误。李飞飞的 a16z 对谈未分角色，达里奥和丹妮拉同台时请核对全名。</p>
+ <h3>如何提问</h3><p>用「孙正义 泡沫」或 bubble 搜索。在线版按已索引的中英文话题匹配。载入本地文稿后，还可以用任意英文原词搜索正文。在安装了 Skill 的 Codex 里，可以直接问「李开复觉得未来的律师还需要亲自做哪些事？给我原段和上下文。」</p>
  <h3>这台设备的进度</h3><p>当前页面有 ${ready.length} 场本地文稿，${n} 段。${n?'点击结果读前后文，进入后还可在场内搜索和复制出处。':'目录中的时码按关键词定位，未必是嘉宾本人在回答。'}</p>
  <h3>如何载入长访谈</h3><p>电脑解压完整分享包，用 Python 3 在解压目录运行下方命令。也可以让 Codex 帮你按说明建库。仅在来源允许时使用。需联网读取公开文字稿，无需账号，已保存的文稿会保留。</p>
  <pre>python3 scripts/prepare.py --fetch --open</pre>
- <p>分享包可尝试载入 22 场。另两场为辛顿 Graham 讲座（h1）与赫拉利对谈奥普拉（y1），可让支持视频字幕导出的 Codex 补入，或自行导入有权使用的字幕。文件格式支持 TXT、VTT、SRT 或带 segments 的 JSON。</p>
+ <p>分享包可尝试载入 ${db.docs.filter(d=>d.fetch).length} 场。另两场为辛顿 Graham 讲座（h1）与赫拉利对谈奥普拉（y1），可让支持视频字幕导出的 Codex 补入，或自行导入有权使用的字幕。文件格式支持 TXT、VTT、SRT 或带 segments 的 JSON。</p>
  <pre>python3 scripts/prepare.py --import-file h1 h1.txt --open</pre>
  <h3>如何看待原文</h3><p>收录的是来源提供的文字范围，部分为自动转写。未按音视频逐字审校。多人同台时，嘉宾名表示所在场次，发言人以段旁标注为准。没有角色的片段、数字和时间点请回听。不同剪辑可能有偏移。</p>
  <p>页面在本地检索，点击外链才访问相应来源。访谈版权归原权利人，请勿转发含全文的个人阅读器。</p>`;
@@ -225,13 +241,13 @@ function openDoc(d,j=0){
  focusD=d;focusJ=j;matches=[];cursor=0;
  $('controls').innerHTML=`<div class="flex"><button data-close>← 返回</button>${d.rows?'<button id="font" aria-label="调整字号">Aa</button><button id="first">到开头</button>':''}</div>${d.rows?'<div class="flex"><input id="within" placeholder="本场搜英文原词" aria-label="本场搜英文原词"><span id="jump"></span><button id="prev" aria-label="上一处">↑</button><button id="next" aria-label="下一处">↓</button></div>':''}`;
  const related=db.guides.filter(g=>g.ref.includes(d.id));
- let content=`<div class="over">NO. ${num(d)}　/　${d.date}</div><h2>${safe(d.heading)}</h2><p><b>${who(d)}</b>　${safe(d.title)}</p><p class="meta">${ext(d.media,'原节目或出处')}　${d.url!==d.media?ext(d.url,'文字来源'):''} ${d.rows?d.rows.length+' 段 · '+d.kind:''}</p>`;
+ let content=`<div class="over">NO. ${num(d)}　/　${d.date}</div><h2>${safe(d.heading)}</h2><p><b>${who(d)}</b>　${safe(d.title)}</p><p class="meta">${ext(d.media,d.media===d.url?'查看来源':'原节目或出处')}　${d.url!==d.media?ext(d.url,'文字来源'):''} ${d.rows?d.rows.length+' 段 · '+d.kind:''}</p>`;
  if(d.rows){
-   content+=`<div class="tip">${safe(d.note)} ${d.rows.some(x=>x[0]!==null)?'时码定位到段首或该次发言的起点。':''}</div>`;
-   content+=d.rows.map(([t,s,x],idx)=>`<section class="line" id="p${idx}"><div class="meta"><span>${safe(s||'未分角色')}　${String(idx+1).padStart(3,'0')}　${t===null?'':ext(eng.link(d,t),eng.stamp(t))}</span><button class="copy" data-copy="${idx}">复制出处</button></div><p class="en" lang="en">${highlight(x,terms)}</p></section>`).join('')
+   content+=`<div class="tip">${safe(d.note)} ${!d.chapter&&d.rows.some(x=>x[0]!==null)?'时码定位到段首或该次发言的起点。':''}</div>`;
+   content+=d.rows.map(([t,s,x],idx)=>`<section class="line" id="p${idx}"><div class="meta"><span>${safe(s||'未分角色')}　${String(idx+1).padStart(3,'0')}　${t===null?'':ext(eng.link(d,t),(d.chapter?'章首 ':'')+eng.stamp(t))}</span><button class="copy" data-copy="${idx}">复制出处</button></div><p class="en" lang="en">${highlight(x,terms)}</p></section>`).join('')
  }else{
-   content+=`<div class="tip">本场还没有载入原文。<button data-help>建库说明 →</button></div><p>${safe(d.covers)}</p><h3>去原节目核对</h3><p class="small">按关键词定位，段号参照选编版。不同剪辑可能存在时差。</p><div class="meta">${Object.entries(db.routes).filter(([tag,m])=>m[d.id]).slice(0,14).map(([tag,m])=>ext(eng.link(d,m[d.id][1]),tag.split(' ')[0]+' '+(eng.stamp(m[d.id][1])||'第 '+m[d.id][0]+' 段'))).join('　')}</div><h3>中文导读</h3>`;
-   content+=related.map(g=>`<details><summary>${safe(g.q)}</summary><p>${safe(g.a)}</p><p class="small">${safe(g.warn)}</p></details>`).join('')||'<p>请直接看原节目。</p>'
+   content+=`<div class="tip">${safe(d.note)} 本场还没有载入原文。<button data-help>建库说明 →</button></div><p>${safe(d.covers)}</p><h3>去原节目核对</h3><p class="small">按关键词定位，段号参照选编版。不同剪辑可能存在时差。</p><div class="meta">${Object.entries(db.routes).filter(([tag,m])=>m[d.id]).slice(0,14).map(([tag,m])=>ext(eng.link(d,m[d.id][1]),tag.split(' ')[0]+' '+(eng.stamp(m[d.id][1])||'第 '+m[d.id][0]+' 段'))).join('　')}</div><h3>中文导读</h3>`;
+   content+=related.map(g=>`<details><summary>${safe(g.q)}</summary><p>${safe(g.a)}</p><p class="small">${g.para?safe(g.at)+' · ':''}${safe(g.warn)}</p></details>`).join('')||'<p>请直接看原节目。</p>'
  }
  $('inside').innerHTML=content;
  show();

@@ -1,7 +1,23 @@
 {
  "asOf": "2026-12-30",
- "version": "1.0",
+ "version": "3.0",
  "people": {
+  "j": {
+   "name": "黄仁勋",
+   "en": "Jensen Huang",
+   "aliases": [
+    "黃仁勳",
+    "黄仁勳",
+    "黃仁勋",
+    "老黄",
+    "英伟达CEO",
+    "英伟达创始人",
+    "黄教主",
+    "Jensen",
+    "Jen-Hsun Huang",
+    "Jen Hsun Huang"
+   ]
+  },
   "e": {
    "name": "马斯克",
    "en": "Elon Musk",
@@ -10,7 +26,8 @@
     "马思克",
     "Elon",
     "Musk",
-    "特斯拉老板"
+    "特斯拉老板",
+    "Elon Musk"
    ]
   },
   "g": {
@@ -119,6 +136,74 @@
     "Stable Diffusion创始人",
     "Stability AI创始人"
    ]
+  },
+  "f": {
+   "name": "李飞飞",
+   "en": "Fei-Fei Li",
+   "aliases": [
+    "李飛飛",
+    "飞飞李",
+    "李菲菲",
+    "Feifei Li",
+    "Fei Fei Li"
+   ]
+  },
+  "v": {
+   "name": "达里奥·阿莫代伊",
+   "en": "Dario Amodei",
+   "aliases": [
+    "Dario",
+    "达里奥",
+    "达里欧",
+    "阿莫代伊",
+    "阿莫迪",
+    "阿莫代",
+    "阿莫戴",
+    "阿莫德伊",
+    "阿莫德"
+   ]
+  },
+  "r": {
+   "name": "安德烈·卡帕西",
+   "en": "Andrej Karpathy",
+   "aliases": [
+    "Andrej",
+    "Karpathy",
+    "卡帕西",
+    "卡帕斯",
+    "卡帕希",
+    "卡帕提",
+    "卡帕蒂",
+    "卡帕奇",
+    "安德烈"
+   ]
+  },
+  "n": {
+   "name": "萨尔·可汗",
+   "en": "Sal Khan",
+   "aliases": [
+    "可汗学院",
+    "萨尔可汗",
+    "可汗",
+    "萨尔曼可汗",
+    "Salman Khan",
+    "Khan Academy",
+    "萨尔·汗"
+   ]
+  },
+  "u": {
+   "name": "大卫·奥特",
+   "en": "David Autor",
+   "aliases": [
+    "大卫奥特",
+    "大卫奥托",
+    "大卫奥特尔",
+    "戴维奥特",
+    "戴维奥托",
+    "戴维奥特尔",
+    "Autor",
+    "奥特教授"
+   ]
   }
  },
  "sources": {
@@ -144,10 +229,15 @@
   "e3": {
    "person": "e",
    "date": "2025-11-19",
-   "title": "美沙投资论坛 · 与黄仁勋同台",
+   "title": "美沙投资论坛 · 马斯克与黄仁勋",
    "kind": "论坛·第三方转写",
    "url": "https://singjupost.com/transcript-elon-musk-and-jensen-huang-talk-ai-at-u-s-saudi-investment-forum-11-19-25/",
-   "covers": "自动化、工作选择、机器人与劳动"
+   "covers": "自动化、工作选择、机器人与劳动",
+   "guests": [
+    "e",
+    "j"
+   ],
+   "note": "多人论坛，分别核对黄仁勋和马斯克的发言。文字来源未给时码。"
   },
   "e4": {
    "person": "e",
@@ -361,6 +451,390 @@
    "url": "https://singjupost.com/transcript-emad-mostaque-interview-on-peter-mccormack-show/",
    "also": "https://podcastrex.com/shows/the-peter-mccormack-show/206-emad-mostaque-your-jobs-economic-life-expectancy-ends-in-2-years/transcript",
    "covers": "远程劳动、脑力劳动的经济价值"
+  },
+  "j1": {
+   "person": "j",
+   "date": "2026-03-23",
+   "title": "Lex Fridman #494 · NVIDIA – The $4 Trillion Company & the AI Revolution",
+   "kind": "节目文字稿",
+   "note": "按节目方分段和时间定位。",
+   "url": "https://lexfridman.com/jensen-huang-transcript/",
+   "media": "https://www.youtube.com/watch?v=vif8NQcjVf0",
+   "covers": "管理、并行计算、CUDA、游戏、创业"
+  },
+  "j2": {
+   "person": "j",
+   "date": "2026-04-15",
+   "title": "Dwarkesh Podcast · TPU competition, why we should sell chips to China, & Nvidia’s supply chain moat",
+   "kind": "节目文字稿",
+   "note": "时间只定位到五个章节的开头，请按段号和原词找具体回答。",
+   "url": "https://www.dwarkesh.com/p/jensen-huang",
+   "media": "https://www.youtube.com/watch?v=Hrbq66XqtCo",
+   "covers": "供应链、芯片、中国、TPU、竞争"
+  },
+  "j3": {
+   "person": "j",
+   "date": "2026-03-19",
+   "title": "All-In · GTC · Nvidia’s Future, Physical AI, Rise of the Agent, Inference Explosion, AI PR Crisis",
+   "kind": "第三方稿",
+   "note": "圆桌节目，按转写来源标注角色和时间，个别专名有识别误差。",
+   "url": "https://bringnoise.com/s/all-in-podcast/e/all-in-podcast-b38/transcript",
+   "media": "https://bringnoise.com/s/all-in-podcast/e/all-in-podcast-b38/transcript",
+   "covers": "物理 AI、智能体、推理、GPU、机器人"
+  },
+  "j4": {
+   "person": "j",
+   "date": "2026-09-14",
+   "title": "All-In · Summit · The Doomer Hoax, Superintelligence Is Here, and The Future of AI",
+   "kind": "第三方稿",
+   "note": "圆桌含其他嘉宾和连线发言，按发言人区分。",
+   "url": "https://bringnoise.com/s/all-in-podcast/e/all-in-podcast-31/transcript",
+   "media": "https://bringnoise.com/s/all-in-podcast/e/all-in-podcast-31/transcript",
+   "covers": "安全、监管、超级智能、就业"
+  },
+  "j5": {
+   "person": "j",
+   "date": "2026-01-21",
+   "title": "达沃斯 · Larry Fink · World Economic Forum · A conversation with Jensen Huang",
+   "kind": "第三方稿",
+   "note": "文字来源未给出逐段时间。",
+   "url": "https://singjupost.com/nvidia-ceo-jensen-huangs-interview-wef-davos-2026-transcript/",
+   "media": "https://singjupost.com/nvidia-ceo-jensen-huangs-interview-wef-davos-2026-transcript/",
+   "covers": "能源、芯片、云、模型、应用、护士、放射科"
+  },
+  "j6": {
+   "person": "j",
+   "date": "2026-05-25",
+   "title": "CNA · Victoria Jen · Victoria Jen Interviews NVIDIA’s Jensen Huang",
+   "kind": "第三方稿",
+   "note": "文字来源未给出逐段时间。",
+   "url": "https://singjupost.com/transcript-of-cnas-victoria-jen-interviews-nvidias-jensen-huang/",
+   "media": "https://singjupost.com/transcript-of-cnas-victoria-jen-interviews-nvidias-jensen-huang/",
+   "covers": "工具、智能体、思考、工作、学生"
+  },
+  "j7": {
+   "person": "j",
+   "date": "2026-09-02",
+   "title": "G20 · Howard Lutnick · Innovation Ministerial Fireside Chat",
+   "kind": "第三方稿",
+   "note": "来源标注开头已在谈话中，缺开场，保留可得部分。时码对应发言起点。",
+   "url": "https://singjupost.com/transcript-howard-lutnick-interviews-nvidia-ceo-jensen-huang-at-g20-innovation-summit/",
+   "media": "https://singjupost.com/transcript-howard-lutnick-interviews-nvidia-ceo-jensen-huang-at-g20-innovation-summit/",
+   "covers": "电力、计费、基础设施、Token、边缘计算"
+  },
+  "j8": {
+   "person": "j",
+   "date": "2025-12-03",
+   "title": "Joe Rogan #2422 · The Joe Rogan Experience · Jensen Huang",
+   "kind": "第三方稿",
+   "note": "文字来源未给出逐段时间。",
+   "url": "https://singjupost.com/transcript-nvidias-jensen-huang-on-joe-rogan-podcast-2422/",
+   "media": "https://singjupost.com/transcript-nvidias-jensen-huang-on-joe-rogan-podcast-2422/",
+   "covers": "电子游戏、创业、显卡、竞争、制造业"
+  },
+  "j9": {
+   "person": "j",
+   "date": "2025-09-26",
+   "title": "BG2 Pod · NVIDIA, OpenAI, Future of Compute, and the American Dream",
+   "kind": "第三方稿",
+   "note": "按转写页标注发言人。文字来源未给出逐段时间。",
+   "url": "https://singjupost.com/transcript-nvidia-ceo-jensen-huang-on-openai-future-of-compute-and-the-american-dream-bg2-pod/",
+   "media": "https://singjupost.com/transcript-nvidia-ceo-jensen-huang-on-openai-future-of-compute-and-the-american-dream-bg2-pod/",
+   "covers": "预训练、后训练、推理、算力、OpenAI"
+  },
+  "j10": {
+   "person": "j",
+   "date": "2025-05-02",
+   "title": "Hill & Valley Forum · Rebuilding Industrial Power, AI Factories & the Return of US Manufacturing",
+   "kind": "第三方稿",
+   "note": "文字来源未给出逐段时间。",
+   "url": "https://singjupost.com/transcript-of-jensen-huangs-interview-at-hill-valley-forum-2025/",
+   "media": "https://singjupost.com/transcript-of-jensen-huangs-interview-at-hill-valley-forum-2025/",
+   "covers": "制造业、数字孪生、工厂、机器人"
+  },
+  "j11": {
+   "person": "j",
+   "date": "2026-10-23",
+   "title": "alem.ai · 哈萨克斯坦 · What Quality Will Help You Succeed in the Age of AI?",
+   "kind": "第三方稿",
+   "note": "按对话发生日期收录。相邻段落可能共用同一发言起点。",
+   "url": "https://singjupost.com/jensen-huang-what-quality-will-help-you-succeed-in-the-age-of-ai-transcript/",
+   "media": "https://singjupost.com/jensen-huang-what-quality-will-help-you-succeed-in-the-age-of-ai-transcript/",
+   "covers": "家长、孩子、教育、目标、编程、主权 AI"
+  },
+  "j12": {
+   "person": "j",
+   "date": "2026-09-29",
+   "title": "America.Gov 圆桌 · Elon Musk & Jensen Huang · America.Gov Event",
+   "kind": "第三方稿",
+   "note": "马斯克与黄仁勋同场，由 Tom Brown 主持。按发言人区分。",
+   "url": "https://singjupost.com/transcript-elon-musk-jensen-huang-speak-at-america-gov-event/",
+   "media": "https://singjupost.com/transcript-elon-musk-jensen-huang-speak-at-america-gov-event/",
+   "covers": "能源、蓝领、管道工、太空、就业",
+   "guests": [
+    "j",
+    "e"
+   ]
+  },
+  "f2": {
+   "person": "f",
+   "date": "2026-10-23",
+   "title": "Only in America · Fei-Fei Li speaks with Stephen Kotkin on AI",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/godmother-of-ai-fei-fei-li-speaks-with-stephen-kotkin-on-ai-transcript/",
+   "media": "https://singjupost.com/godmother-of-ai-fei-fei-li-speaks-with-stephen-kotkin-on-ai-transcript/",
+   "covers": "家庭教育、好奇心、移民、成长、人工智能",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。"
+  },
+  "f3": {
+   "person": "f",
+   "date": "2026-08-11",
+   "title": "Huberman Lab · Dr. Fei-Fei Li on Huberman Lab",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/transcript-of-dr-fei-fei-li-interview-on-huberman-lab/",
+   "media": "https://singjupost.com/transcript-of-dr-fei-fei-li-interview-on-huberman-lab/",
+   "covers": "图像识别、视觉、数据集、神经科学",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。"
+  },
+  "f4": {
+   "person": "f",
+   "date": "2025-06-16",
+   "title": "YC Startup School · Spatial Intelligence Is the Next Frontier in AI",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/fei-fei-li-spatial-intelligence-is-the-next-frontier-in-ai-transcript/",
+   "media": "https://singjupost.com/fei-fei-li-spatial-intelligence-is-the-next-frontier-in-ai-transcript/",
+   "covers": "空间智能、三维世界、创业、视觉",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。"
+  },
+  "f6": {
+   "person": "f",
+   "date": "2025-06-05",
+   "title": "No Priors · Teaching AI to Understand the Physical World",
+   "kind": "机器转写",
+   "url": "https://bringnoise.com/s/no-priors/e/no-priors-117/transcript",
+   "media": "https://bringnoise.com/s/no-priors/e/no-priors-117/transcript",
+   "covers": "机器人、系统集成、物理世界、世界模型",
+   "note": "第三方机器转写。人名、术语、角色与时码可能有误。"
+  },
+  "f9": {
+   "person": "f",
+   "date": "2026-07-28",
+   "title": "The a16z Show · Fei-Fei Li on Spatial Intelligence and Robotics",
+   "kind": "机器转写",
+   "url": "https://podcasts.whipscribe.com/the-a16z-show/fei-fei-li-on-spatial-intelligence-and-robotics",
+   "media": "https://a16z.com/podcast/fei-fei-li-on-spatial-intelligence-and-robotics/",
+   "covers": "仿真、机器人训练、渲染、空间智能、世界模型",
+   "note": "第三方机器转写。人名、术语、角色与时码可能有误。李飞飞、Yunzhu Li与主持人的对谈。稿件未分角色，不能单凭该段认定个人观点。"
+  },
+  "v1": {
+   "person": "v",
+   "date": "2026-02-13",
+   "title": "Dwarkesh Podcast · We are near the end of the exponential",
+   "kind": "节目文字稿",
+   "url": "https://www.dwarkesh.com/p/dario-amodei-2",
+   "media": "https://www.youtube.com/watch?v=n1E9IZfvGMA",
+   "covers": "技术扩散、采纳、经济、企业、算力",
+   "note": "节目方公开文字稿。时码指向章节开头，段号用于定位原文。"
+  },
+  "v2": {
+   "person": "v",
+   "date": "2024-11-11",
+   "title": "Lex Fridman Podcast · Anthropic CEO on Claude, AGI & the Future of AI",
+   "kind": "节目文字稿",
+   "url": "https://lexfridman.com/dario-amodei-transcript",
+   "media": "https://www.youtube.com/watch?v=ugvHCXCOmm4",
+   "covers": "可解释性、模型内部、安全、训练",
+   "note": "节目方公开文字稿。同场还有 Amanda 和 Chris Olah。请按姓名区分各段。"
+  },
+  "v3": {
+   "person": "v",
+   "date": "2026-05-20",
+   "title": "The Oprah Podcast · Co-Founders of Claude AI",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/oprah-podcast-w-co-founders-of-claude-ai-transcript/",
+   "media": "https://singjupost.com/oprah-podcast-w-co-founders-of-claude-ai-transcript/",
+   "covers": "入门岗位、初级工作、年轻人、就业、经济",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。达里奥和丹妮拉共同受访，请核对全名。"
+  },
+  "v4": {
+   "person": "v",
+   "date": "2025",
+   "title": "DealBook Summit · Andrew Ross Sorkin Interviews Dario Amodei at DealBook Summit 2025",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/transcript-andrew-ross-sorkin-interviews-dario-amodei-at-dealbook-summit-2025/",
+   "media": "https://singjupost.com/transcript-andrew-ross-sorkin-interviews-dario-amodei-at-dealbook-summit-2025/",
+   "covers": "新需求、增长、工作、就业、效率",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。按峰会年份收录。转写网页发布于 2026 年。"
+  },
+  "v5": {
+   "person": "v",
+   "date": "2026-12-14",
+   "title": "60 Minutes · Dario Amodei Interview with Ross Douthat",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/transcript-dario-amodei-interview-with-ross-douthat-on-60-minutes/",
+   "media": "https://singjupost.com/transcript-dario-amodei-interview-with-ross-douthat-on-60-minutes/",
+   "covers": "监管、安全、风险、政府",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。"
+  },
+  "v6": {
+   "person": "v",
+   "date": "2023-08-08",
+   "title": "Dwarkesh Podcast · Dario Amodei on Scaling, OpenAI and AI Safety",
+   "kind": "节目文字稿",
+   "url": "https://www.dwarkesh.com/p/dario-amodei",
+   "media": "https://www.youtube.com/watch?v=Nlkk3glap_U",
+   "covers": "规模定律、训练、预测、安全",
+   "note": "节目方公开文字稿。"
+  },
+  "r1": {
+   "person": "r",
+   "date": "2025-10-17",
+   "title": "Dwarkesh Podcast · AGI is still a decade away",
+   "kind": "节目文字稿",
+   "url": "https://www.dwarkesh.com/p/andrej-karpathy",
+   "media": "https://www.youtube.com/watch?v=lXUZvyajciY",
+   "covers": "智能体、持续学习、自动驾驶、教育、可靠性",
+   "note": "节目方公开文字稿。"
+  },
+  "r3": {
+   "person": "r",
+   "date": "2025-06-20",
+   "title": "YC Startup School · Software Is Changing (Again)",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/andrej-karpathy-software-is-changing-again/",
+   "media": "https://singjupost.com/andrej-karpathy-software-is-changing-again/",
+   "covers": "自主程度、自动补全、编程、软件、教育",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。演讲稿，日期按文字页。"
+  },
+  "r4": {
+   "person": "r",
+   "date": "2026-03-20",
+   "title": "No Priors · Code Agents, AutoResearch, and the Loopy Era",
+   "kind": "机器转写",
+   "url": "https://bringnoise.com/s/no-priors/e/no-priors-154/transcript",
+   "media": "https://bringnoise.com/s/no-priors/e/no-priors-154/transcript",
+   "covers": "自动研究、循环、小模型、实验、编程",
+   "note": "第三方机器转写。人名、术语、角色与时码可能有误。"
+  },
+  "r5": {
+   "person": "r",
+   "date": "2024-09-05",
+   "title": "No Priors · The Road to Autonomous Intelligence",
+   "kind": "机器转写",
+   "url": "https://bringnoise.com/s/no-priors/e/no-priors-77/transcript",
+   "media": "https://bringnoise.com/s/no-priors/e/no-priors-77/transcript",
+   "covers": "导师、一对一辅导、学习、教育、自动驾驶",
+   "note": "第三方机器转写。人名、术语、角色与时码可能有误。"
+  },
+  "r6": {
+   "person": "r",
+   "date": "2026-04-30",
+   "title": "Training Data · From Vibe Coding to Agentic Engineering",
+   "kind": "机器转写",
+   "url": "https://bringnoise.com/s/training-data/e/training-data-21/transcript",
+   "media": "https://bringnoise.com/s/training-data/e/training-data-21/transcript",
+   "covers": "氛围编程、智能体工程、工程质量、验证",
+   "note": "第三方机器转写。人名、术语、角色与时码可能有误。"
+  },
+  "n1": {
+   "person": "n",
+   "date": "2023-08-15",
+   "title": "TED · ReThinking · Khan Academy founder Sal Khan on AI and the future of education",
+   "kind": "节目文字稿",
+   "url": "https://www.ted.com/podcasts/rethinking-with-adam-grant/khan-academy-founder-sal-khan-on-ai-and-the-future-of-education-transcript",
+   "media": "https://www.ted.com/podcasts/rethinking-with-adam-grant/khan-academy-founder-sal-khan-on-ai-and-the-future-of-education-transcript",
+   "covers": "写作文、作弊、大纲、家教、学习",
+   "note": "节目方公开文字稿。末尾少数时码回跳，请按段序核对。"
+  },
+  "n3": {
+   "person": "n",
+   "date": "2023-10-13",
+   "title": "TED · How AI Could Save (Not Destroy) Education",
+   "kind": "第三方稿",
+   "url": "https://singjupost.com/how-ai-could-save-not-destroy-education-sal-khan-full-transcript/",
+   "media": "https://singjupost.com/how-ai-could-save-not-destroy-education-sal-khan-full-transcript/",
+   "covers": "一对一辅导、数学、作业、答案、教学",
+   "note": "第三方转写，日期按文稿页面标注，引用请核对原节目。演讲正文，日期按文字页，未计入编辑摘要。"
+  },
+  "n8": {
+   "person": "n",
+   "date": "2025-01-29",
+   "title": "哈佛商学院 · Positive prompts: Sal Khan on AI in the classroom and beyond",
+   "kind": "节目文字稿",
+   "url": "https://www.hbs.edu/managing-the-future-of-work/podcast/positive-prompts-sal-khan-on-ai-in-the-classroom-and-beyond",
+   "media": "https://www.hbs.edu/managing-the-future-of-work/podcast/positive-prompts-sal-khan-on-ai-in-the-classroom-and-beyond",
+   "covers": "教师、备课、批改、作业、课堂、学情报告",
+   "note": "节目方公开文字稿。"
+  },
+  "n10": {
+   "person": "n",
+   "date": "2026-04-22",
+   "title": "哈佛商学院 · Sal Khan on retooling workforce development and redesigning college",
+   "kind": "节目文字稿",
+   "url": "https://www.hbs.edu/managing-the-future-of-work/podcast/sal-khan-on-retooling-workforce-development-and-redesigning-college",
+   "media": "https://www.hbs.edu/managing-the-future-of-work/podcast/sal-khan-on-retooling-workforce-development-and-redesigning-college",
+   "covers": "大学、学费、学位、职业培训、能力",
+   "note": "节目方公开文字稿。"
+  },
+  "n11": {
+   "person": "n",
+   "date": "2024-11-27",
+   "title": "Edutopia · An Interview With Sal Khan on AI and the Future of Teaching",
+   "kind": "节目文字稿",
+   "url": "https://www.edutopia.org/article/how-ai-will-impact-the-future-of-teaching-a-conversation-with-sal-khan/",
+   "media": "https://www.edutopia.org/article/how-ai-will-impact-the-future-of-teaching-a-conversation-with-sal-khan/",
+   "covers": "写作、作文、老师、草稿、批改",
+   "note": "节目方公开文字稿。原刊注明经过编辑和删节。"
+  },
+  "u2": {
+   "person": "u",
+   "date": "2024-12-31",
+   "title": "Pitchfork Economics · How AI Could Help Rebuild the Middle Class",
+   "kind": "节目文字稿",
+   "url": "https://pitchforkeconomics.com/episode/how-ai-could-help-rebuild-the-middle-class-with-david-autor/",
+   "media": "https://pitchforkeconomics.com/episode/how-ai-could-help-rebuild-the-middle-class-with-david-autor/",
+   "covers": "中产、专业技能、护士、律师、收入",
+   "note": "节目方公开文字稿。"
+  },
+  "u4": {
+   "person": "u",
+   "date": "2026-05-14",
+   "title": "Revelio Labs · How Technology Affects Work",
+   "kind": "节目文字稿",
+   "url": "https://www.reveliolabs.com/podcasts/the-economics-of-work/david-autor-how-technology-affects-work",
+   "media": "https://www.reveliolabs.com/podcasts/the-economics-of-work/david-autor-how-technology-affects-work",
+   "covers": "工作、任务、专业能力、就业、技术",
+   "note": "节目方公开文字稿。"
+  },
+  "u5": {
+   "person": "u",
+   "date": "2024-04-30",
+   "title": "Paychex THRIVE · A Future Fueled by AI",
+   "kind": "节目文字稿",
+   "url": "https://www.paychex.com/worx/podcasts/business/david-autor-a-future-fueled-by-ai",
+   "media": "https://www.paychex.com/worx/podcasts/business/david-autor-a-future-fueled-by-ai",
+   "covers": "电气化、工厂、工资、劳动力、技术",
+   "note": "节目方公开文字稿。"
+  },
+  "u8": {
+   "person": "u",
+   "date": "2025-12-09",
+   "title": "圣路易斯联储 · The Human Side of AI",
+   "kind": "节目文字稿",
+   "url": "https://www.stlouisfed.org/education/teach-economics-podcast-series/human-side-of-ai-david-autor",
+   "media": "https://www.stlouisfed.org/education/teach-economics-podcast-series/human-side-of-ai-david-autor",
+   "covers": "教育、经济学、理论、教学、工作",
+   "note": "节目方公开文字稿。"
+  },
+  "u9": {
+   "person": "u",
+   "date": "2024-12-04",
+   "title": "旧金山联储 · Expertise, AI, and the Work of the Future",
+   "kind": "节目文字稿",
+   "url": "https://www.frbsf.org/news-and-media/events/2024/12/david-autor-expertise-artificial-intelligence-and-work-of-the-future/",
+   "media": "https://www.youtube.com/watch?v=hOteiu1QD3A",
+   "covers": "护士、医疗、分工、专业知识、工作",
+   "note": "节目方公开文字稿。含讲座与问答，文字稿经整理。"
   }
  },
  "rows": [
@@ -2145,6 +2619,951 @@
     "微型创业"
    ],
    "evidence": "文字可查"
+  },
+  {
+   "id": "J01",
+   "person": "j",
+   "refs": [
+    "j11"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "孩子用 AI 会不会越来越不爱动脑？",
+   "a": "他把问题落在孩子想做什么上。想多学的孩子能借它往前走，想少做的孩子也能用它省事。他希望家长帮孩子找到真想实现的目标。",
+   "at": "00:18:27 · 第 46 段",
+   "para": 46,
+   "caution": "这是他的家庭教育看法，没有比较两组学生的学习成绩。",
+   "tags": [
+    "孩子",
+    "家长",
+    "动脑",
+    "偷懒",
+    "目标",
+    "学习",
+    "教育"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J02",
+   "person": "j",
+   "refs": [
+    "j11"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "年轻人学会写好提示词就够了吗？",
+   "a": "主持人问技术和人文能力选哪个，他回答两者都要。他用赛车手举例，想把工具用好，就得理解它的原理、长处和局限。",
+   "at": "00:31:10 · 第 84 段",
+   "para": 84,
+   "caution": "前一问讨论的是如果今天回到十八岁会学什么。",
+   "tags": [
+    "提示词",
+    "编程",
+    "年轻人",
+    "技术",
+    "十八岁",
+    "18岁"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J03",
+   "person": "j",
+   "refs": [
+    "j1"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "六十多人直接汇报，他怎么开一对一会议？",
+   "a": "他说直接向他汇报的就有六十人，主持人追问时他还补充实际更多。这样的规模下，他没法和每个人都固定单独开会。",
+   "at": "00:05:36 · 第 13 段",
+   "para": 13,
+   "caution": "描述英伟达当时的管理方式，不能推出所有公司都应取消单独沟通。",
+   "tags": [
+    "管理",
+    "开会",
+    "直接汇报",
+    "一对一",
+    "下属"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J04",
+   "person": "j",
+   "refs": [
+    "j2"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "供应商为什么愿意提前为英伟达扩产？",
+   "a": "他提到向供应链上游作出承诺，再让不同企业提前了解未来需求，把各自的投资计划协调起来。他认为这项协调能力很难复制。",
+   "at": "第 10 段",
+   "para": 10,
+   "caution": "页面时码为章首，具体见第 9 至 13 段。这是他对自家公司竞争优势的判断。",
+   "tags": [
+    "供应商",
+    "供应链",
+    "护城河",
+    "竞争",
+    "产能"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J05",
+   "person": "j",
+   "refs": [
+    "j3"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "为什么一次 AI 推理会用到不同的 GPU？",
+   "a": "他解释，推理中的计算环节各有特点。把处理过程拆开，就能让不同的 GPU 分别承担更合适的部分。",
+   "at": "00:01:45 · 第 11 段",
+   "para": 11,
+   "caution": "这里讨论的是分离式推理，不代表所有请求都必须这样部署。",
+   "tags": [
+    "推理",
+    "显卡",
+    "GPU",
+    "芯片"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J06",
+   "person": "j",
+   "refs": [
+    "j4"
+   ],
+   "topics": [
+    "安全"
+   ],
+   "q": "重视安全就得放慢创新吗？",
+   "a": "他认为企业有可能同时快速创新和认真处理安全问题，还特别提到应该严肃对待内部人员发出的警告。",
+   "at": "00:02:17 · 第 30 段",
+   "para": 30,
+   "caution": "这是他的主张，不能据此推断风险已经解决。",
+   "tags": [
+    "安全",
+    "创新",
+    "风险",
+    "监管"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J07",
+   "person": "j",
+   "refs": [
+    "j5"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "他说的 AI 五层蛋糕，究竟是哪五层？",
+   "a": "他从底层往上讲了能源、芯片及计算基础设施、云服务、模型、应用。应用能解决用户的问题，下面四层都要为它提供支持。",
+   "at": "第 23 段",
+   "para": 23,
+   "caution": "按第 22 至 27 段归纳，是他的产业划分方式。",
+   "tags": [
+    "五层",
+    "蛋糕",
+    "能源",
+    "云服务",
+    "应用",
+    "模型"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J08",
+   "person": "j",
+   "refs": [
+    "j5"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "AI 帮护士省下时间，医院会少招人吗？",
+   "a": "他举例说，减少文书负担后，护士有更多时间看患者。如果原来被人手限制的医院因此能接收更多患者，就可能还要招人。",
+   "at": "第 54 段",
+   "para": 54,
+   "caution": "他举的是有未满足需求的场景，不能外推到每一家医院。",
+   "tags": [
+    "护士",
+    "护理",
+    "医院",
+    "就业",
+    "招人",
+    "医疗"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J09",
+   "person": "j",
+   "refs": [
+    "e3"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "会读片的 AI 为什么未必让放射科医生消失？",
+   "a": "他区分了看图和诊断。读片更快后，医生有机会综合更多影像，花更多时间跟患者沟通。",
+   "at": "第 35 段",
+   "para": 35,
+   "caution": "这是黄仁勋在美沙投资论坛的发言。马斯克在同场谈了自己对工作的判断。",
+   "tags": [
+    "放射科",
+    "医生",
+    "失业",
+    "读片",
+    "诊断"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J10",
+   "person": "j",
+   "refs": [
+    "j6"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "能聊天的 AI 和智能体差在哪儿？",
+   "a": "他说智能体要先弄清具体情境和任务，然后规划步骤，调用浏览器、文档编辑器等工具执行。不同任务所需的监督程度也不同。",
+   "at": "第 15 段",
+   "para": 15,
+   "caution": "从第 12 段的问题开始读，留意他对监督程度的限定。",
+   "tags": [
+    "智能体",
+    "工具",
+    "浏览器",
+    "自主执行"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J11",
+   "person": "j",
+   "refs": [
+    "j6"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "AI 替我们做了这么多事，为什么人可能更忙？",
+   "a": "他回顾个人电脑普及后的经历。工具让人有能力承接更大的目标，节省下来的时间又投入了新的事情。",
+   "at": "第 19 段",
+   "para": 19,
+   "caution": "个人经验和历史类比，无法直接预测每个人的工时。",
+   "tags": [
+    "工作",
+    "忙",
+    "懒",
+    "效率",
+    "个人电脑"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J12",
+   "person": "j",
+   "refs": [
+    "j7"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "为什么用电费来解释 Token？",
+   "a": "他拿按千瓦时计费的电力类比按百万 Token 计价的 AI 服务，想说明一种看不见的产出也可以被计量和出售。",
+   "at": "00:01:10 · 第 4 段",
+   "para": 4,
+   "caution": "计费单位不直接衡量答案质量。来源开头有缺口。",
+   "tags": [
+    "电费",
+    "价格",
+    "电力",
+    "Token",
+    "计费"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J13",
+   "person": "j",
+   "refs": [
+    "j8"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "创业时为什么选择只做游戏图形？",
+   "a": "他回忆，游戏、计算机辅助设计和飞行模拟的需求各不相同。团队决定先把有限的芯片能力用在游戏上，舍弃其他应用带来的复杂性。",
+   "at": "第 392 段",
+   "para": 392,
+   "caution": "这是创业早期的取舍，不能套用到今天英伟达的所有业务。",
+   "tags": [
+    "创业",
+    "游戏",
+    "显卡",
+    "图形",
+    "竞争"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J14",
+   "person": "j",
+   "refs": [
+    "j9"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "训练完模型之后，算力还用在哪儿？",
+   "a": "他分成预训练、后训练和推理三部分。后训练像反复练习，推理时也可以多花计算资源去查资料和核实依据。",
+   "at": "第 12 段",
+   "para": 12,
+   "caution": "第 12 至 14 段谈的是他对算力需求的解释。",
+   "tags": [
+    "训练",
+    "后训练",
+    "推理",
+    "算力",
+    "模型"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J15",
+   "person": "j",
+   "refs": [
+    "j10"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "工厂还没建好，怎么先试生产？",
+   "a": "他建议先做一个能模拟运行的数字工厂，在电脑里测试和调整流程，再把验证过的方案带到实体工厂。",
+   "at": "第 41 段",
+   "para": 41,
+   "caution": "数字孪生用于提前检验设计，实际运行还要现场验证。",
+   "tags": [
+    "数字孪生",
+    "仿真",
+    "工厂",
+    "试生产",
+    "制造业"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "J16",
+   "person": "j",
+   "refs": [
+    "j12"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "建 AI 数据中心，哪些工种可能先有活干？",
+   "a": "他列举了建发电厂、建数据中心和安装冷却管道等工作，认为这会给施工人员和管道工带来需求。",
+   "at": "00:08:29 · 第 40 段",
+   "para": 40,
+   "caution": "讨论的是美国基础设施建设阶段，对长期净就业没有给出保证。",
+   "tags": [
+    "数据中心",
+    "管道工",
+    "蓝领",
+    "施工",
+    "就业",
+    "冷却"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "F01",
+   "person": "f",
+   "refs": [
+    "f2"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "李飞飞小时候和父亲去哪儿探索世界？",
+   "a": "她回忆，家里没钱常去付费娱乐场所，父亲就带她逛免费公园、淘邻居的旧物，像寻宝一样。",
+   "at": "00:08:34 · 第 29 段",
+   "para": 29,
+   "caution": "这是她对父亲好奇心的回忆。",
+   "tags": [
+    "好奇心",
+    "家长",
+    "家庭教育",
+    "父亲",
+    "公园"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "F02",
+   "person": "f",
+   "refs": [
+    "f3"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "ImageNet 为什么要收集那么多图片？",
+   "a": "她想让计算机视觉研究有一套互联网规模的图像数据。团队搭建了 ImageNet，后来又用同一批数据办识别比赛，便于比较不同方法。",
+   "at": "00:04:25 · 第 23 段",
+   "para": 23,
+   "caution": "数据集与竞赛是两步，竞赛另见第 29 段。",
+   "tags": [
+    "图像识别",
+    "图片",
+    "照片",
+    "数据集",
+    "ImageNet",
+    "视觉"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "F03",
+   "person": "f",
+   "refs": [
+    "f4"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "AI 会看图片，离理解空间还有多远？",
+   "a": "她把空间智能拆成几件事。系统要能理解和生成三维环境，还要能在其中推理、采取行动。",
+   "at": "第 43 段",
+   "para": 43,
+   "caution": "这是她描述的研究目标。",
+   "tags": [
+    "空间智能",
+    "三维",
+    "机器人",
+    "世界模型"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "F04",
+   "person": "f",
+   "refs": [
+    "f6"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "造机器人，除了训练模型还缺什么？",
+   "a": "她把机器人当作系统集成问题来谈。让机器在现实里做事，要把多种能力和硬件配合起来。",
+   "at": "00:08:32 · 第 27 段",
+   "para": 27,
+   "caution": "机器转写，术语请回听。",
+   "tags": [
+    "机器人",
+    "系统集成",
+    "硬件",
+    "物理世界"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "V01",
+   "person": "v",
+   "refs": [
+    "v1"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "模型进步这么快，企业为什么还要等？",
+   "a": "他预计模型能力和实际应用都可能增长很快。企业仍要改流程、协调变更、检验效果，推广到整个经济体系需要时间。",
+   "at": "章首 00:12:36 · 第 56 段",
+   "para": 56,
+   "caution": "播放器从该章开头定位。",
+   "tags": [
+    "技术扩散",
+    "采纳",
+    "企业",
+    "效率",
+    "推广"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "V02",
+   "person": "v",
+   "refs": [
+    "v2"
+   ],
+   "topics": [
+    "安全"
+   ],
+   "q": "研究人员怎么知道模型内部发生了什么？",
+   "a": "他以同事 Chris Olah 的研究为例，解释了机械可解释性的目标，即研究模型内部究竟在做什么。",
+   "at": "00:21:24 · 第 53 段",
+   "para": 53,
+   "caution": "这里只解释研究方向，未声称已经看懂全部机制。",
+   "tags": [
+    "可解释性",
+    "内部",
+    "原理",
+    "黑箱"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "V03",
+   "person": "v",
+   "refs": [
+    "v3"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "新人找工作的机会，取决于谁怎么用 AI？",
+   "a": "他担心一味追求部署速度会挤压入门岗位。怎么帮助人适应和使用技术，也会改变结果。他紧接着说这种转变很难。",
+   "at": "第 219 段",
+   "para": 219,
+   "caution": "这是达里奥本人的条件判断。丹妮拉也参加了这场访谈。",
+   "tags": [
+    "初级岗位",
+    "入门岗位",
+    "年轻人",
+    "就业",
+    "应届生",
+    "工作"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "V04",
+   "person": "v",
+   "refs": [
+    "v4"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "同一套 AI，为什么有的企业可能多招人？",
+   "a": "他举了两种用法。企业可以让 AI 接手原有任务，也可以借它扩大业务。如果业务增长快过人均产出的提高，就可能还得招人。",
+   "at": "00:31:32 · 第 94 段",
+   "para": 94,
+   "caution": "结合第 95 至 96 段阅读。不能据此推断全社会岗位一定增加。",
+   "tags": [
+    "招人",
+    "工作",
+    "效率",
+    "增长",
+    "就业"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "V05",
+   "person": "v",
+   "refs": [
+    "v5"
+   ],
+   "topics": [
+    "安全"
+   ],
+   "q": "开发 AI 的公司自己怎么看监管？",
+   "a": "他回顾了近几年的政策变化，说自己的团队在不同政治环境里都主张对 AI 进行监管。",
+   "at": "第 124 段",
+   "para": 124,
+   "caution": "这段记录他对公司立场的自述，政策效果需另核。",
+   "tags": [
+    "监管",
+    "政府",
+    "安全",
+    "政策"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "V06",
+   "person": "v",
+   "refs": [
+    "v6"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "扩大训练规模，能预测下一代模型的每项本领吗？",
+   "a": "他区分了两种预测。训练规模和总体表现之间有规律可循，但要提前知道模型会出现哪些具体能力，难度大得多。",
+   "at": "00:23:13 · 第 76 段",
+   "para": 76,
+   "caution": "这是他在 2023 年的判断。",
+   "tags": [
+    "规模定律",
+    "训练",
+    "预测",
+    "扩展"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "R01",
+   "person": "r",
+   "refs": [
+    "r1"
+   ],
+   "topics": [
+    "世界"
+   ],
+   "q": "为什么说智能体的发展要以十年计？",
+   "a": "他认为当时的智能体还缺乏持续学习能力。人把一件事教给同事，可以期待对方下次记得，模型还很难稳定做到。",
+   "at": "00:01:02 · 第 8 段",
+   "para": 8,
+   "caution": "连读第 3 至 8 段。十年是对发展速度的判断。",
+   "tags": [
+    "持续学习",
+    "智能体",
+    "记忆",
+    "十年"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "R02",
+   "person": "r",
+   "refs": [
+    "r3"
+   ],
+   "topics": [
+    "行动"
+   ],
+   "q": "写代码时，想让 AI 接手多少可以自己选吗？",
+   "a": "他用代码编辑器举例。可以只让工具补全下一点代码，也可以把更大块的任务交给它。用户需要掌握介入的程度。",
+   "at": "第 47 段",
+   "para": 47,
+   "caution": "这是他在演讲中提出的软件设计思路。",
+   "tags": [
+    "自主程度",
+    "自动补全",
+    "编程",
+    "代码"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "R03",
+   "person": "r",
+   "refs": [
+    "r4"
+   ],
+   "topics": [
+    "行动"
+   ],
+   "q": "让 AI 自己做研究，第一步怎么试？",
+   "a": "他的建议是先在小模型上做实验，逐步让系统自己完成更多研究步骤，减少每轮都等研究者亲自操作的环节。",
+   "at": "00:19:50 · 第 69 段",
+   "para": 69,
+   "caution": "他对其他实验室进度的推测未经独立证实。",
+   "tags": [
+    "自动研究",
+    "实验",
+    "小模型",
+    "循环",
+    "AutoResearch"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "R04",
+   "person": "r",
+   "refs": [
+    "r5"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "每门课都有私人家教，学习会怎么变？",
+   "a": "他设想，假如每门课都有合适的私人导师，学习者就有机会走得更远。后面他又谈到让 AI 帮每个学生理解课程。",
+   "at": "00:31:04 · 第 137 段",
+   "para": 137,
+   "caution": "连读至第 140 段。这是教育设想。",
+   "tags": [
+    "家教",
+    "一对一辅导",
+    "家庭教师",
+    "导师",
+    "学习"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "R05",
+   "person": "r",
+   "refs": [
+    "r6"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "靠感觉写个原型，和用智能体交付软件差在哪？",
+   "a": "他把专业软件交付的质量要求放在首位。即使用智能体写代码，工程师也得维持原来的质量标准。",
+   "at": "00:15:57 · 第 45 段",
+   "para": 45,
+   "caution": "这里谈的是专业工程场景。",
+   "tags": [
+    "氛围编程",
+    "智能体工程",
+    "编程",
+    "软件",
+    "质量"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "N01",
+   "person": "n",
+   "refs": [
+    "n1"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "孩子交来一篇作文，老师怎么知道他是怎么写的？",
+   "a": "他设想让老师看到学生怎样形成观点、列大纲和修改文章。了解写作过程，有助于判断学生究竟掌握了什么。",
+   "at": "00:21:59 · 第 80 段",
+   "para": 80,
+   "caution": "结合前一段的写作示例。",
+   "tags": [
+    "作文",
+    "写作",
+    "作弊",
+    "过程",
+    "作业"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "N02",
+   "person": "n",
+   "refs": [
+    "n3"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "孩子直接问数学答案，AI 家教应该怎么回？",
+   "a": "演示里，孩子索要答案时，AI 家教先请他想想下一步该怎么做，再根据他的尝试继续引导。",
+   "at": "第 10 段",
+   "para": 10,
+   "caution": "这是演讲中的一次演示。",
+   "tags": [
+    "数学",
+    "辅导",
+    "答案",
+    "作业",
+    "家教",
+    "孩子"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "N03",
+   "person": "n",
+   "refs": [
+    "n8"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "老师的哪些杂活可以交给 AI？",
+   "a": "他列出了准备教案、批阅作业、填表和写学习进度报告。这些工作占用时间，AI 可以先从这里帮忙。",
+   "at": "第 17 段",
+   "para": 17,
+   "caution": "这是对教师工作安排的建议。",
+   "tags": [
+    "老师",
+    "教师",
+    "备课",
+    "批改",
+    "课堂",
+    "作业",
+    "教案"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "N04",
+   "person": "n",
+   "refs": [
+    "n10"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "如果重新办一所大学，学费能降到多少？",
+   "a": "他设想把整个学位的费用控制在一万美元以下，还希望能低于五千美元。他特别说明，算的是读完一个学位的总费用。",
+   "at": "第 21 段",
+   "para": 21,
+   "caution": "设想中的美国教育项目，不能当成已经公布的收费标准。",
+   "tags": [
+    "大学",
+    "学费",
+    "学位",
+    "成本",
+    "教育"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "N05",
+   "person": "n",
+   "refs": [
+    "n11"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "怎样让孩子和 AI 一起练写作？",
+   "a": "他介绍了写作教练的流程。老师设计任务，学生和 AI 讨论点子、列提纲、写草稿，写作被拆成了能练习的步骤。",
+   "at": "第 28 段",
+   "para": 28,
+   "caution": "原刊为编辑节选，产品情况以当时访谈为准。",
+   "tags": [
+    "作文",
+    "写作",
+    "练习",
+    "提纲",
+    "草稿",
+    "老师"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "U01",
+   "person": "u",
+   "refs": [
+    "u2"
+   ],
+   "topics": [
+    "收入"
+   ],
+   "q": "AI 怎么帮中等收入者接手更难的工作？",
+   "a": "他举了注册护士和初级律师的例子。借助专业支持，他们可能接手过去很难完成的任务，从而扩大能做的工作范围。",
+   "at": "第 61 段",
+   "para": 61,
+   "caution": "他在讨论一种可能性，工资是否提高还有其他条件。",
+   "tags": [
+    "中产",
+    "护士",
+    "律师",
+    "收入",
+    "专业技能"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "U02",
+   "person": "u",
+   "refs": [
+    "u4"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "AI 接手一项任务，整个岗位就会消失吗？",
+   "a": "他以教授也要批改试卷为例。一个岗位里绑着好几项任务，要看被自动化的是哪一项，它和其余工作的关系是什么。",
+   "at": "第 46 段",
+   "para": 46,
+   "caution": "分析的是任务组合，不能从一项任务外推岗位总量。",
+   "tags": [
+    "任务",
+    "工作",
+    "岗位",
+    "专业能力",
+    "批改",
+    "自动化"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "U03",
+   "person": "u",
+   "refs": [
+    "u5"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "从蒸汽机换到电力，工厂还改了什么？",
+   "a": "他回顾电气化怎样改变工厂的布局和工具。各个工位可以使用更精细的设备，整座工厂的组织方式也能跟着改变。",
+   "at": "00:17:01 · 第 52 段",
+   "para": 52,
+   "caution": "历史类比，不能直接换算成 AI 普及的年数。",
+   "tags": [
+    "电气化",
+    "蒸汽机",
+    "工厂",
+    "技术"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "U04",
+   "person": "u",
+   "refs": [
+    "u8"
+   ],
+   "topics": [
+    "教育"
+   ],
+   "q": "奥特怎么给本科生讲经济理论？",
+   "a": "他说自己仍然教完整的消费者理论，也会向学生解释为什么值得学、从中能学到什么，避免学生只为走完课程而记理论。",
+   "at": "第 134 段",
+   "para": 134,
+   "caution": "结合第 133 段的本科课例子。",
+   "tags": [
+    "理论",
+    "教学",
+    "经济学",
+    "本科",
+    "课堂"
+   ],
+   "evidence": "原段可查"
+  },
+  {
+   "id": "U05",
+   "person": "u",
+   "refs": [
+    "u9"
+   ],
+   "topics": [
+    "工作"
+   ],
+   "q": "为什么他谈职业变化时会举高级执业护士的例子？",
+   "a": "他用高级执业护士说明专业分工会变。一些过去只有医生承担的任务，后来也能由受过专门训练的护士承担。",
+   "at": "第 70 段",
+   "para": 70,
+   "caution": "这是美国职业分工的例子。",
+   "tags": [
+    "护士",
+    "医疗",
+    "医生",
+    "专业知识",
+    "职业"
+   ],
+   "evidence": "原段可查"
   }
  ],
  "guards": [

@@ -1,4 +1,4 @@
 interface:
   display_name: "未来访谈录 · 竹子的 AI 书房"
-  short_description: "从十位嘉宾的长访谈中检索问题，追溯提问、原文和时间点"
-  default_prompt: "用 $ai-futures-interviews 查李开复谈未来律师需要亲自做什么，核对主持人的问题并附原段出处。"
+  short_description: "从十六位嘉宾的长访谈中检索问题，追溯提问、原文和时间点"
+  default_prompt: "用 $ai-futures-interviews 查黄仁勋谈孩子怎样使用 AI，核对主持人的问题并附原段出处。"

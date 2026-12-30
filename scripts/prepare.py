@@ -21,6 +21,9 @@ def get(d):
     try:
         raw=subprocess.run(['curl','-q','--proto','=https','--proto-redir','=https','--compressed','--max-filesize','18000000','--max-time','40','-fsSL',d['fetch']],stdin=subprocess.DEVNULL,capture_output=True,check=True,timeout=45).stdout
         rows=extract(d['id'],raw.decode('utf-8-sig'))
+        if d['person'] in 'fvrnu' and not d.get('unattributed'):
+            role=load(REF/'catalog.json')['people'][d['person']]['en']
+            if not any(r[1]==role for r in rows):return '无法确认受访人标签，未保存'
         if len(rows)<d['minRows'] or sum(len(row[2].split()) for row in rows)<d['minWords'] or any(not row[2] for row in rows):
             return '返回内容不全，未保存。可手动导入'
         write(target,json.dumps(dict(rows=rows),ensure_ascii=False))
@@ -30,7 +33,7 @@ def get(d):
 
 def render(db,target):
     snippets=load(REF/'interviews.json')
-    db['guides']=[dict(q=r['q'],a=r['a'],ref=r['refs'],k=r['person'],tags=r['tags'],warn=r['caution']) for r in snippets['rows']]
+    db['guides']=[dict(q=r['q'],a=r['a'],ref=r['refs'],k=r['person'],tags=r['tags'],warn=r['caution'],para=r.get('para'),at=r['at']) for r in snippets['rows']]
     db['extras']={i:snippets['sources'][i] for i in ('a4','s2')}
     db['routes']=load(REF/'routes.json')
     template=(ROOT/'assets/reader.html').read_text(encoding='utf-8')
