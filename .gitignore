@@ -1,0 +1,14 @@
+local/
+访谈阅读器.html
+*.txt
+*.vtt
+*.srt
+*.mp3
+*.m4a
+*.mp4
+*.wav
+*.log
+*.env
+.DS_Store
+__pycache__/
+*.pyc
